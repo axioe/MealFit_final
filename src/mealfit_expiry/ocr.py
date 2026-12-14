@@ -9,6 +9,8 @@ OCR은 원문 텍스트만 만든다. 표준 재료 식별과 날짜 판정은 �
 엔진은 `OcrEngine` 프로토콜만 따르면 바꿀 수 있다. 기본 엔진 `PaddleOcrEngine`은 기존
 MEALFIT_DL_LLM과 같은 PaddleOCR 3.3.2에 PP-OCRv3 검출 + 한국어 PP-OCRv5 인식 모델을 쓴다
 (v3 인식 모델과 비교해 흐린 사진에서 더 정확해 기본으로 정함, Drive의 OCR 문서 5장).
+읽기 전에 문서 방향 분류기(PP-LCNet_x1_0_doc_ori)로 90°·180°·270° 돌아간 사진을 바로 세운다
+(회전 사진 최종 일치 0% → 89.5%, 영수증당 시간은 거의 같음, Drive 보고서 3.3.2).
 행 묶기·품목 고르기는 엔진 없이 테스트할 수 있다. 영수증 원문은 저장하지 않는다.
 """
 from __future__ import annotations
@@ -25,6 +27,7 @@ REC_MODEL = "korean_PP-OCRv5_mobile_rec"  # 기본값. v3보다 약 2배 느리�
 # 비교·교체용으로 허용하는 한국어 인식 모델. 환경 변수 MEALFIT_OCR_REC_MODEL로 고른다.
 REC_MODELS = ("korean_PP-OCRv3_mobile_rec", "korean_PP-OCRv5_mobile_rec")
 REC_MODEL_ENV = "MEALFIT_OCR_REC_MODEL"
+ORI_MODEL = "PP-LCNet_x1_0_doc_ori"  # 문서 방향 분류기(0·90·180·270°), 6.6MB
 MODEL_DIR_ENV = "MEALFIT_OCR_MODEL_DIR"
 DEFAULT_MODEL_DIR = Path.home() / ".mealfit" / "ocr-models"
 MAX_IMAGE_BYTES = 10 * 1024 ** 2
@@ -255,8 +258,8 @@ class PaddleOcrEngine:
     def __init__(self, models: Path | None = None, rec_name: str | None = None):
         models = Path(models or model_dir())
         rec_name = rec_model(rec_name)
-        det, rec = models / DET_MODEL, models / rec_name
-        missing = [d.name for d in (det, rec) if not (d / "inference.pdiparams").is_file()]
+        det, rec, ori = models / DET_MODEL, models / rec_name, models / ORI_MODEL
+        missing = [d.name for d in (det, rec, ori) if not (d / "inference.pdiparams").is_file()]
         if missing:
             raise OcrUnavailable(f"OCR 모델 파일이 없습니다({', '.join(missing)}). "
                                  f"`python -m mealfit_expiry ocr-setup --rec-model {rec_name}`을 먼저 실행해 주세요.")
@@ -270,7 +273,8 @@ class PaddleOcrEngine:
         self._ocr = PaddleOCR(
             text_detection_model_name=DET_MODEL, text_detection_model_dir=str(det),
             text_recognition_model_name=rec_name, text_recognition_model_dir=str(rec),
-            use_doc_orientation_classify=False, use_doc_unwarping=False, use_textline_orientation=False,
+            doc_orientation_classify_model_name=ORI_MODEL, doc_orientation_classify_model_dir=str(ori),
+            use_doc_orientation_classify=True, use_doc_unwarping=False, use_textline_orientation=False,
             device="cpu", text_det_limit_side_len=1600, text_det_limit_type="max")
 
     def read(self, image: Any) -> list[Fragment]:
@@ -285,16 +289,16 @@ class PaddleOcrEngine:
 
 
 def setup_models(target: Path | None = None, rec_name: str | None = None) -> Path:
-    """PaddleOCR 공식 저장소에서 검출·인식 모델을 받아 target에 둔다(최초 1회)."""
+    """PaddleOCR 공식 저장소에서 검출·인식·방향 분류 모델을 받아 target에 둔다(최초 1회)."""
     target = Path(target or model_dir())
     rec_name = rec_model(rec_name)
     try:
-        from paddleocr import TextDetection, TextRecognition
+        from paddleocr import DocImgOrientationClassification, TextDetection, TextRecognition
     except ImportError:
         raise OcrUnavailable("PaddleOCR가 설치되지 않았습니다. `pip install -e \".[ocr]\"`로 설치해 주세요.") from None
     import shutil
 
-    for name, cls in ((DET_MODEL, TextDetection), (rec_name, TextRecognition)):
+    for name, cls in ((DET_MODEL, TextDetection), (rec_name, TextRecognition), (ORI_MODEL, DocImgOrientationClassification)):
         dest = target / name
         if (dest / "inference.pdiparams").is_file():
             continue
