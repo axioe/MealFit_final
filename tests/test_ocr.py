@@ -13,7 +13,7 @@ from eval.ocr_receipts import receipt_lines, render
 from mealfit_expiry import load_ruleset
 from mealfit_expiry.ocr import (Fragment, OcrRow, OcrUnavailable, PaddleOcrEngine, ReceiptImageError,
                                 clean_item_text, extract_items, find_purchase_date, group_rows, load_image,
-                                model_dir, read_receipt)
+                                model_dir, read_receipt, rec_model)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -102,16 +102,17 @@ def test_load_image_upscales_small_and_rejects_bad_input():
 def test_paddle_engine_reports_missing_models(tmp_path):
     with pytest.raises(OcrUnavailable, match="ocr-setup"):
         PaddleOcrEngine(tmp_path)
-    with pytest.raises(OcrUnavailable, match="ocr-setup --rec-model korean_PP-OCRv5_mobile_rec"):
-        PaddleOcrEngine(tmp_path, rec_name="korean_PP-OCRv5_mobile_rec")
+    with pytest.raises(OcrUnavailable, match="ocr-setup --rec-model korean_PP-OCRv3_mobile_rec"):
+        PaddleOcrEngine(tmp_path, rec_name="korean_PP-OCRv3_mobile_rec")
 
 
 def test_rec_model_allowlist(monkeypatch):
     from mealfit_expiry.ocr import REC_MODEL_ENV, rec_model
 
-    assert rec_model() == "korean_PP-OCRv3_mobile_rec"
-    monkeypatch.setenv(REC_MODEL_ENV, "korean_PP-OCRv5_mobile_rec")
+    monkeypatch.delenv(REC_MODEL_ENV, raising=False)
     assert rec_model() == "korean_PP-OCRv5_mobile_rec"
+    monkeypatch.setenv(REC_MODEL_ENV, "korean_PP-OCRv3_mobile_rec")
+    assert rec_model() == "korean_PP-OCRv3_mobile_rec"
     with pytest.raises(OcrUnavailable, match="허용하지 않은"):
         rec_model("../../evil")
 
@@ -181,7 +182,7 @@ def test_cli_ocr_command(tmp_path, capsys, monkeypatch):
     assert "구매일 후보: 2026-12-01" in out and "유정란 10구" in out
 
 
-REAL = importlib.util.find_spec("paddleocr") is not None and (model_dir() / "korean_PP-OCRv3_mobile_rec").is_dir()
+REAL = importlib.util.find_spec("paddleocr") is not None and (model_dir() / rec_model()).is_dir()
 
 
 @pytest.mark.skipif(not REAL, reason="PaddleOCR 또는 OCR 모델이 없음 (pip install -e .[ocr]; ocr-setup)")
@@ -205,3 +206,32 @@ def test_form_values_fill_text_and_date():
     assert any("'두부'" in note for note in values["notes"])
     empty = form_values(ReceiptOcrResult([], None))
     assert empty["purchase_date"] is None and any("찾지 못했습니다" in note for note in empty["notes"])
+
+
+def test_ocr_eval_compares_models(tmp_path):
+    from eval.ocr_eval import main as ocr_main
+
+    ruleset = load_ruleset()
+    rows_ = [r for r in load_rows(sorted((ROOT / "eval" / "data").rglob("*.jsonl")), ruleset) if r.split == "test"]
+    receipts = [receipt_lines(items[0].receipt_id, receipt.purchase_date, [r.raw_text for r in items], 42)
+                for items, receipt in group_receipts(rows_)]
+
+    class Broken(LinesEngine):
+        """두 번째 품목 줄마다 글자를 망가뜨리는 가짜 OCR."""
+
+        name = "fake-broken"
+
+        def read(self, image):
+            out = super().read(image)
+            return [Fragment("뷁" + f.text, f.confidence, f.box) if i % 9 == 0 else f for i, f in enumerate(out)]
+
+    engines = {"korean_PP-OCRv5_mobile_rec": LinesEngine(receipts), "korean_PP-OCRv3_mobile_rec": Broken(receipts)}
+    assert ocr_main(["--out", str(tmp_path), "--name", "x", "--variants", "clean"], engines=engines) == 0
+    assert {p.name for p in tmp_path.iterdir()} == {"x-v5.md", "x-v5.json", "x-v3.md", "x-v3.json",
+                                                    "x-compare.md", "x-compare.json"}
+    compare = (tmp_path / "x-compare.md").read_text(encoding="utf-8")
+    assert "| 항목 | v5 (기본) | v3 | 차이 (v3 − v5) |" in compare
+    final = next(line for line in compare.splitlines() if line.startswith("| 최종 결과 일치"))
+    assert final.startswith("| 최종 결과 일치 | 92.2% |") and "✗" in final
+    data = json.loads((tmp_path / "x-compare.json").read_text(encoding="utf-8"))
+    assert set(data["models"]) == set(engines)

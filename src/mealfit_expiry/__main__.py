@@ -36,10 +36,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("coverage", help="59종 처리 현황")
     sub.add_parser("acceptance", help="PRD 인수 사례 7건 재현 (실패 시 종료 코드 1)")
     setup = sub.add_parser("ocr-setup", help="OCR 검출·인식 모델을 받아 둔다 (최초 1회)")
-    setup.add_argument("--rec-model", help="한국어 인식 모델 (기본 korean_PP-OCRv3_mobile_rec)")
+    setup.add_argument("--rec-model", help="한국어 인식 모델 (기본 korean_PP-OCRv5_mobile_rec)")
     ocr = sub.add_parser("ocr", help="영수증 사진에서 품목 줄과 구매일 후보를 읽는다")
     ocr.add_argument("image", type=Path)
-    ocr.add_argument("--rec-model", help="한국어 인식 모델 (기본: 환경 변수 MEALFIT_OCR_REC_MODEL 또는 v3)")
+    ocr.add_argument("--rec-model", help="한국어 인식 모델 (기본: 환경 변수 MEALFIT_OCR_REC_MODEL 또는 v5)")
 
     args = parser.parse_args(argv)
     if args.command == "coverage":
