@@ -1,7 +1,7 @@
 {
   "meta": {
     "generated_on": "2026-12-14",
-    "commit": "9004fd4",
+    "commit": "262d038",
     "dirty": false,
     "command": "python eval/evaluate.py ",
     "reference_version": "storage-rules-20261202-v2",

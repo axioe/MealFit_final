@@ -4,6 +4,8 @@
 
 - 설계: [docs/SDD.md](docs/SDD.md)
 - 재사용 자산 출처: [docs/ASSETS.md](docs/ASSETS.md)
+- 검증 보고: [docs/EVALUATION.md](docs/EVALUATION.md)
+- **인도 문서 (실행 명령·성능표·인수 재현 절차·미결 사항): [docs/HANDOFF.md](docs/HANDOFF.md)**
 - 기준표 버전: `storage-rules-20261202-v2` (표준 59종 = 조건부 날짜 50종 + 안내 9종)
 
 > 권장 보관 날짜는 식재료와 보관 조건을 기준으로 산정한 값입니다. 실제 제품의 소비기한이나 식품의 안전성을 보장하지 않습니다.
@@ -15,7 +17,7 @@
 | 1일 차 오전 — 골격, 기준표 반입·검증, 날짜 계산 | 완료 |
 | 1일 차 오후 — 정규화, 별칭 매칭, 판정 엔진, CLI, 인수 사례 7건 | 완료 (별칭은 기획 승인 전 draft) |
 | 2일 차 오전 — Streamlit 화면, 수동 수정·재계산, 패리티 테스트 | 완료 |
-| 2일 차 오후 — 평가 스크립트, 성능표 | 채점·비교 스크립트와 합성 평가 완료, 실제 영수증 평가 대기 |
+| 2일 차 오후 — 평가 스크립트, 성능표, 인수 재현, 인도 문서 | 완료 (실제 영수증 평가는 자료 대기) |
 
 ## 로컬 실행
 
@@ -36,6 +38,7 @@ python -m pytest
 python -m mealfit_expiry predict --text "유정란 10구\n우유 1L" --purchase-date 2026-12-01
 python -m mealfit_expiry predict --input receipt.json --output result.json
 python -m mealfit_expiry coverage
+python -m mealfit_expiry acceptance   # PRD 인수 사례 7건 재현
 ```
 
 ```python
@@ -64,7 +67,7 @@ streamlit run app/streamlit_app.py
 python eval/evaluate.py
 ```
 
-`eval/data/` 아래 JSONL을 모두 읽어 본 모델과 비교 시스템(부분 일치·유사도 식별 변형, 기존 코드 경로)을 채점하고 `eval/reports/`에 리포트를 씁니다. 결과 해석은 [docs/EVALUATION.md](docs/EVALUATION.md)에 있습니다.
+`eval/data/` 아래 JSONL을 모두 읽어 본 모델과 비교 시스템(부분 일치·유사도 식별 변형, 기존 코드 경로)을 채점하고 `eval/reports/`에 리포트를 씁니다. 결과 해석은 [docs/EVALUATION.md](docs/EVALUATION.md)에 있습니다. 실제 영수증 정답은 [eval/templates/](eval/templates/README.md)의 CSV 양식으로 받아 `python eval/import_csv.py`로 변환합니다.
 
 ### 저수준 API
 
