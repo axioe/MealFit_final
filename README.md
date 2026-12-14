@@ -6,6 +6,7 @@
 - 재사용 자산 출처: [docs/ASSETS.md](docs/ASSETS.md)
 - 검증 보고: [docs/EVALUATION.md](docs/EVALUATION.md)
 - **인도 문서 (실행 명령·성능표·인수 재현 절차·미결 사항): [docs/HANDOFF.md](docs/HANDOFF.md)**
+- 프로젝트 산출물 보고서 (배경·과정·결과·트러블슈팅): [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)
 - 기준표 버전: `storage-rules-20261202-v2` (표준 59종 = 조건부 날짜 50종 + 안내 9종)
 
 > 권장 보관 날짜는 식재료와 보관 조건을 기준으로 산정한 값입니다. 실제 제품의 소비기한이나 식품의 안전성을 보장하지 않습니다.
