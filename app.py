@@ -3,12 +3,22 @@ from fractions import Fraction
 from hashlib import sha256
 from io import StringIO
 from pathlib import Path
+import sys
 
 import streamlit as st
 
 from repurchase.csv_io import decimal_rate, parse_quantity, read_cases, write_results
 from repurchase.model import TUNED_SAFETY_RATIO, predict
 from repurchase.types import InputError
+
+ROOT = Path(__file__).resolve().parent
+try:
+    import mealfit_expiry  # noqa: F401
+except ImportError:  # pip install -e . 없이 실행할 때
+    sys.path.insert(0, str(ROOT / "src"))
+
+from linkage import BASIS_MAX, BASIS_MIN, compare_dates, storage_side  # noqa: E402
+from mealfit_expiry import load_ruleset  # noqa: E402
 
 
 SAMPLE = Path(__file__).parent / "fixtures" / "mealfit_synthetic_usage_history_v1.csv"
@@ -20,6 +30,45 @@ BASIS_LABELS = {
     "PURCHASE_INTERVAL": "같은 수량의 구매 간격",
     "INSUFFICIENT_HISTORY": "기록 부족",
 }
+
+LOCATIONS = {"모름": "UNKNOWN", "냉장": "FRIDGE", "냉동": "FREEZER", "실온": "PANTRY"}
+CONDITION = {"미확인": None, "해당함": True, "해당 안 함": False}
+STARTED = {"미확인": None, "예 (구매 직후)": True, "아니오": False}
+BASES = {"권장 날짜 (범위의 최소 기간)": BASIS_MIN, "범위의 최대 기간": BASIS_MAX}
+
+
+@st.cache_resource
+def get_ruleset():
+    return load_ruleset()
+
+
+def render_storage_link(selected, request) -> None:
+    """선택한 품목의 소진일과 권장 보관 날짜를 나란히 보여 준다. 두 모델은 각자 호출하고 서로 바꾸지 않는다."""
+    st.subheader("보관 날짜와 함께 보기")
+    case_key = request.case_id
+    top = st.columns(4)
+    location = top[0].selectbox("보관 장소", list(LOCATIONS), key=f"link_loc_{case_key}",
+                                help="냉장을 기본으로 가정하지 않습니다. 직접 고르세요.")
+    condition = top[1].selectbox("조건 확인", list(CONDITION), key=f"link_cond_{case_key}",
+                                 help="보관 기준에 적힌 상태·조건에 해당하는지 확인합니다.")
+    started = top[2].selectbox("구매 직후 보관", list(STARTED), key=f"link_start_{case_key}")
+    basis = top[3].selectbox("비교에 쓸 보관 날짜", list(BASES), key=f"link_basis_{case_key}")
+    side = storage_side(get_ruleset(), request.ingredient, request.receipt_name or request.ingredient,
+                        request.date, request.date, LOCATIONS[location], CONDITION[condition],
+                        STARTED[started], BASES[basis])
+    view = compare_dates(selected.depletion_date, side)
+    left, right = st.columns(2)
+    left.metric("예상 소진일 (재구매 모델)", selected.depletion_date.isoformat() if selected.depletion_date else "—", border=True)
+    right.metric("권장 보관 날짜 (보관 모델)", side.storage_date.isoformat() if side.storage_date else "—", border=True)
+    if view.verdict == "LATE":
+        st.warning(view.text, icon="⚠️")
+    elif view.verdict == "OK":
+        st.success(view.text)
+    else:
+        st.info(view.text)
+    if side.result is not None and side.result.conditions:
+        with st.expander("보관 기준 조건"):
+            st.markdown("\n".join(f"- {line}" for line in side.result.conditions))
 
 
 def render_repurchase() -> None:
@@ -88,6 +137,8 @@ def render_repurchase() -> None:
         st.caption(f"직접 입력한 한 팩 사용 기간은 {request.reported_pack_days}일입니다.")
     elif selected.basis == "INSUFFICIENT_HISTORY":
         st.caption("사용 기록이나 한 팩을 사용하는 데 걸리는 기간이 필요합니다.")
+
+    render_storage_link(selected, request)
 
     st.subheader("전체 사례")
     st.dataframe([{
