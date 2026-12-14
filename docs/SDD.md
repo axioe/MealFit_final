@@ -525,7 +525,7 @@ python -m mealfit_expiry coverage          # 59종 처리 현황(날짜 50 / 안
 
 ## 부록 A. 재사용 자산 출처
 - 보관 정책: `MEALFIT_DL_LLM/docs/expiry-prediction.md` @ `fc170d7`
-- 기준표: `MEALFIT_DL_LLM/ai-service/mealfit_ai/services/storage_rules.json` @ `fc170d7` (143,507 bytes 확인, SHA-256은 반입 시 `ASSETS.md`에 기록)
+- 기준표: `MEALFIT_DL_LLM/ai-service/mealfit_ai/services/storage_rules.json` @ `fc170d7` (139,800 bytes, SHA-256 `4aa078b7…b838f`, 상세는 `ASSETS.md`)
 - 날짜 계산: `storage_rule_service.py`의 `period_dates`, `rule_conditions`, `DISCLAIMER` — `ServiceError`/Flask 의존을 제거해 순수 함수로 이식
 - 재료명 추출: `label_ingredient_service.py`의 `_ORIGIN_PREFIX`, `_EXTENDED_ALIASES` — 59종 대상 별칭만 선별해 `aliases-v1.json` 초안으로 사용. 기존 서비스의 "앞에 브랜드가 붙어도 허용"(glued) 매칭은 PRD의 "검증된 별칭 일치" 원칙과 충돌하므로 **자동 연결에는 쓰지 않음**
 

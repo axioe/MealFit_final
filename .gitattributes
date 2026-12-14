@@ -1,0 +1,3 @@
+* text=auto
+# 기준표·별칭 데이터는 SHA-256으로 고정하므로 줄바꿈 변환을 막는다.
+src/mealfit_expiry/data/** -text
