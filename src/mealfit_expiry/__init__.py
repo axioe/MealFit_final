@@ -1,4 +1,4 @@
-"""MealFit 식재료 권장 보관 날짜 예측 모델 (규칙 기반). 설계: docs/SDD.md"""
+"""MealFit 식재료 권장 보관 날짜 예측 모델 (규칙 기반). 설계: SDD 문서(Google Drive)"""
 from mealfit_expiry.dates import DateFormatError, add_duration, parse_iso_date, period_dates
 from mealfit_expiry.engine import (
     DISCLAIMER,

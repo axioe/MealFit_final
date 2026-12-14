@@ -1,6 +1,6 @@
 """날짜 파싱과 보관 기간 계산.
 
-MEALFIT_DL_LLM의 StorageRuleService.period_dates를 순수 함수로 옮겼다(docs/ASSETS.md).
+MEALFIT_DL_LLM의 StorageRuleService.period_dates를 순수 함수로 옮겼다(ASSETS 문서, Google Drive).
 월·년은 고정 일수(30일·365일)로 바꾸지 않고 실제 달력과 말일·윤년을 적용한다. 주는 7일이다.
 """
 from __future__ import annotations
