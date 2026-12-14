@@ -8,7 +8,7 @@ OCR은 원문 텍스트만 만든다. 표준 재료 식별과 날짜 판정은 �
 
 엔진은 `OcrEngine` 프로토콜만 따르면 바꿀 수 있다. 기본 엔진 `PaddleOcrEngine`은 기존
 MEALFIT_DL_LLM과 같은 PaddleOCR 3.3.2에 PP-OCRv3 검출 + 한국어 PP-OCRv5 인식 모델을 쓴다
-(v3 인식 모델과 비교해 흐린 사진에서 더 정확해 기본으로 정함, docs/OCR.md 5장).
+(v3 인식 모델과 비교해 흐린 사진에서 더 정확해 기본으로 정함, Drive의 OCR 문서 5장).
 행 묶기·품목 고르기는 엔진 없이 테스트할 수 있다. 영수증 원문은 저장하지 않는다.
 """
 from __future__ import annotations

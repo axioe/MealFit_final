@@ -8,3 +8,13 @@ build/
 dist/
 .streamlit/secrets.toml
 /actual_repurchase.csv
+
+# 문서는 Google Drive에서 관리 (GitHub에는 코드만)
+/docs/
+/eval/reports/*
+!/eval/reports/.gitkeep
+/eval/templates/README.md
+/eval/baselines/legacy/PROVENANCE.md
+*.docx
+*.pdf
+*.pptx

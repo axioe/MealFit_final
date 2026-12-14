@@ -1,6 +1,6 @@
 """보관 기준표를 읽고 무결성을 검증한다.
 
-기준표는 MEALFIT_DL_LLM에서 바이트 그대로 반입한 JSON이다(docs/ASSETS.md).
+기준표는 MEALFIT_DL_LLM에서 바이트 그대로 반입한 JSON이다(ASSETS 문서, Google Drive).
 검증에 실패하면 조용히 넘어가지 않고 RulesetError를 낸다. 엔진이 처리하지 못하는
 규칙(개봉 후 규칙, 다른 기준 시점 등)이 들어오면 로드 단계에서 막는다.
 """

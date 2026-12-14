@@ -2,12 +2,7 @@
 
 영수증 품목 원문과 보관 조건을 받아 표준 식재료를 찾고, 기준표에 따른 **권장 보관 날짜** 또는 **다음에 확인할 정보**를 반환하는 규칙 기반 모델입니다. 앞단에 영수증 사진을 읽는 딥러닝 OCR(PaddleOCR)을 선택적으로 붙일 수 있습니다.
 
-- 설계: [docs/SDD.md](docs/SDD.md)
-- 재사용 자산 출처: [docs/ASSETS.md](docs/ASSETS.md)
-- 검증 보고: [docs/EVALUATION.md](docs/EVALUATION.md)
-- **인도 문서 (실행 명령·성능표·인수 재현 절차·미결 사항): [docs/HANDOFF.md](docs/HANDOFF.md)**
-- 프로젝트 산출물 보고서 (배경·과정·결과·트러블슈팅): [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)
-- 영수증 사진 OCR (구조·한계·평가): [docs/OCR.md](docs/OCR.md)
+- 문서(설계 SDD, 자산 출처, 검증 보고, 인도 문서, 프로젝트 보고서, OCR, 평가 리포트)는 GitHub에 두지 않고 **팀 Google Drive 문서 폴더**에서 관리합니다. 이 저장소에는 코드와 데이터만 있습니다.
 - 기준표 버전: `storage-rules-20261202-v2` (표준 59종 = 조건부 날짜 50종 + 안내 9종)
 
 > 권장 보관 날짜는 식재료와 보관 조건을 기준으로 산정한 값입니다. 실제 제품의 소비기한이나 식품의 안전성을 보장하지 않습니다.
@@ -73,9 +68,9 @@ python -m mealfit_expiry ocr receipt.jpg   # 사진 → 품목 줄 + 구매일 �
 python eval/ocr_eval.py                    # 합성 영수증 이미지로 OCR 평가
 ```
 
-기본 인식 모델은 `korean_PP-OCRv5_mobile_rec`입니다(흐린 사진에서 v3보다 정확, 약 2배 느림). `--rec-model korean_PP-OCRv3_mobile_rec` 또는 환경 변수 `MEALFIT_OCR_REC_MODEL`로 v3를 고를 수 있습니다. 두 모델을 다 받아 두면 `python eval/ocr_eval.py`가 항목별 비교 리포트(`eval/reports/…-compare.md`)까지 만듭니다.
+기본 인식 모델은 `korean_PP-OCRv5_mobile_rec`입니다(흐린 사진에서 v3보다 정확, 약 2배 느림). `--rec-model korean_PP-OCRv3_mobile_rec` 또는 환경 변수 `MEALFIT_OCR_REC_MODEL`로 v3를 고를 수 있습니다. 두 모델을 다 받아 두면 `python eval/ocr_eval.py`가 항목별 비교 리포트(`eval/reports/…-compare.md`)까지 만듭니다. 리포트는 실행할 때 생성되며 저장소에는 올리지 않습니다.
 
-화면의 '사진에서 읽기'는 읽은 품목 줄과 구매일을 입력란에 채웁니다. 사용자가 확인·수정한 뒤 예측하며, 판정은 텍스트 입력과 같은 규칙 모델이 합니다. 자세한 내용은 [docs/OCR.md](docs/OCR.md)에 있습니다.
+화면의 '사진에서 읽기'는 읽은 품목 줄과 구매일을 입력란에 채웁니다. 사용자가 확인·수정한 뒤 예측하며, 판정은 텍스트 입력과 같은 규칙 모델이 합니다. 자세한 내용은 Drive의 OCR 문서에 있습니다.
 
 ### 평가·비교
 
@@ -83,7 +78,7 @@ python eval/ocr_eval.py                    # 합성 영수증 이미지로 OCR �
 python eval/evaluate.py
 ```
 
-`eval/data/` 아래 JSONL을 모두 읽어 본 모델과 비교 시스템(부분 일치·유사도 식별 변형, 기존 코드 경로)을 채점하고 `eval/reports/`에 리포트를 씁니다. 결과 해석은 [docs/EVALUATION.md](docs/EVALUATION.md)에 있습니다. 실제 영수증 정답은 [eval/templates/](eval/templates/README.md)의 CSV 양식으로 받아 `python eval/import_csv.py`로 변환합니다.
+`eval/data/` 아래 JSONL을 모두 읽어 본 모델과 비교 시스템(부분 일치·유사도 식별 변형, 기존 코드 경로)을 채점하고 `eval/reports/`에 리포트를 씁니다. 리포트는 저장소에 올리지 않으며, 결과 해석은 Drive의 EVALUATION 문서에 있습니다. 실제 영수증 정답은 `eval/templates/`의 CSV 양식(작성 방법은 Drive의 templates 문서)으로 받아 `python eval/import_csv.py`로 변환합니다.
 
 ### 저수준 API
 
