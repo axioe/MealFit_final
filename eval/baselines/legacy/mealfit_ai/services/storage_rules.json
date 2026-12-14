@@ -1,0 +1,3704 @@
+{
+  "schemaVersion": "mealfit-storage-rules/v2",
+  "referenceVersion": "storage-rules-20261202-v2",
+  "checkedOn": "2026-12-02",
+  "selectionPolicy": "MINIMUM_OF_PUBLISHED_RANGE",
+  "temperatureRestriction": "냉장0~4°C, 냉동-18°C 이하, 실온은 서늘하고 건조한 장소의 조건부 기준. 식품 상태별 추가 제한은 각 규칙 참조.",
+  "coverageDefinition": "PARTIAL=명시 조건에서 자동 날짜; GUIDANCE_ONLY=제품 표시·기준 시점·고정 기간 없음 안내. 전체59종 처리와 전체 조건 날짜 지원은 다름.",
+  "sources": {
+    "KR_HYGIENE": {
+      "title": "식자재 보관·저장",
+      "publisher": "식품의약품안전처 식품안전나라",
+      "url": "https://www.foodsafetykorea.go.kr/portalmobile/content/detail.do?bbs_no=bbs427&ntctxt_no=1069310",
+      "checkedOn": "2026-12-02",
+      "usage": "보관 방법·온도 참고; 이 페이지에서 정량 기간을 추정하지 않음"
+    },
+    "KR_PRODUCE": {
+      "title": "더 오래 신선하게 과일·채소 보관법",
+      "publisher": "농촌진흥청",
+      "url": "https://www.rda.go.kr/board/board.do?dataNo=100000790713&mode=updateCnt&prgId=day_farmprmninfoEntry",
+      "checkedOn": "2026-12-02",
+      "usage": "종류별 온도·분리 보관 참고; 수확 후 저장기간을 가정 입고 후 기간으로 전용하지 않음"
+    },
+    "US_COLD": {
+      "title": "Cold Food Storage Chart",
+      "publisher": "FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "checkedOn": "2026-12-02",
+      "usage": "가정 냉장 보관 권장 범위; 제품 표시 우선"
+    },
+    "US_MEAT": {
+      "title": "How long can I keep meat in the refrigerator?",
+      "publisher": "USDA FSIS",
+      "url": "https://ask.fsis.usda.gov/article/How-long-can-I-keep-meat-in-the-refrigerator",
+      "checkedOn": "2026-12-02",
+      "usage": "구입 후 생고기·가금·해산물 냉장 권장 범위"
+    },
+    "US_EGGS": {
+      "title": "What kind of dates are on cartons of fresh eggs?",
+      "publisher": "USDA FSIS",
+      "url": "https://ask.fsis.usda.gov/article/What-kind-of-dates-are-on-cartons-of-fresh-eggs",
+      "checkedOn": "2026-12-02",
+      "usage": "집에서 냉장고에 넣은 날 기준 껍질째 달걀 보관 기간"
+    },
+    "US_FOODKEEPER": {
+      "title": "USDA FSIS FoodKeeper English v128",
+      "publisher": "USDA FSIS",
+      "url": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+      "checkedOn": "2026-12-02",
+      "catalogUrl": "https://catalog.data.gov/dataset/fsis-foodkeeper-data",
+      "license": "CC0-1.0",
+      "datasetVersion": 128,
+      "datasetModifiedOn": "2018-09-06",
+      "downloadBytes": 631800,
+      "sha256": "037df0d301126acd8a48824506f04d49d8be1a1144b81fa69e4170228dc2e91a",
+      "acquisition": "사용자가 공식 URL에서 받은 원본; 공식 배포 체크섬은 제공되지 않아 별도 대조하지 못함",
+      "usage": "품질·신선도 보관 지침. 구매일/개봉일/조리일/해동일을 구분하며 제품 표시 기한 우선"
+    },
+    "US_ACES": {
+      "title": "Better-Safe-Than-Sorry Food Storage Charts",
+      "publisher": "Alabama Cooperative Extension System",
+      "url": "https://www.aces.edu/blog/topics/food-safety/better-safe-than-sorry-food-storage-charts/",
+      "checkedOn": "2026-12-02",
+      "usage": "가정용 냉장 보관표의 토마토1주 참고; 익은 통토마토·제품 표시 우선"
+    },
+    "KR_PERILLA": {
+      "title": "고약함과 고소함 사이—신이 내린 선물, 기름",
+      "publisher": "농촌진흥청 농사로",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psv/psvr/psvrc/rdaInterDtl.mo?cntntsNo=209145&menuId=PS00063",
+      "checkedOn": "2026-12-02",
+      "usage": "들기름 냉장0~5°C·개봉 후1~2개월. 개봉일을 입고일로 바꾸지 않음"
+    },
+    "KR_PERILLA_LEAF": {
+      "title": "여름철 금산 지역 깻잎 저장온도별 품질특성",
+      "publisher": "농촌진흥청 농사로",
+      "url": "https://www.nongsaro.go.kr/portal/ps/psb/psbb/farmUseTechDtl.ps?farmPrcuseSeqNo=100000153914&menuId=PS00072&totalSearchYn=Y",
+      "checkedOn": "2026-12-02",
+      "usage": "깻잎의 저온장해·품종·포장 차이 검토; 수출·수확 후 시험 기간을 가정 입고 후 일수로 전용하지 않음"
+    },
+    "KR_GARLIC": {
+      "title": "마늘의 녹변현상·보관 방법",
+      "publisher": "식품의약품안전처",
+      "url": "https://www.mfds.go.kr/brd/m_511/view.do?seq=3012",
+      "checkedOn": "2026-12-02",
+      "usage": "다진 마늘 장기 보관은 냉동. 통마늘·상온 유통 병제품 기간을 생다진 마늘에 적용하지 않음"
+    },
+    "KR_LABEL": {
+      "title": "생활 속 식품 통계 이야기—소비기한",
+      "publisher": "식품의약품안전처 식품안전나라",
+      "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs091601&menu_no=3862&ntctxt_no=1093859",
+      "checkedOn": "2026-12-02",
+      "usage": "표시된 보관 방법·제품 소비기한 우선. 제조일 기준 기간을 구매 후 기간으로 전환하지 않음"
+    },
+    "US_WATER": {
+      "title": "How to Create an Emergency Water Supply",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+      "checkedOn": "2026-12-02",
+      "usage": "구입 생수는 제품 표시 기한 우선. 자가 충전 비상용수6개월을 일반 물 입고일 기준으로 적용하지 않음"
+    }
+  },
+  "ingredients": [
+    {
+      "ingredientId": 1,
+      "ingredientName": "현미밥",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-174-1-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "COOKED_GRAINS",
+          "stateLabel": "조리한 밥·곡물",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 4,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 174,
+            "name": "Leftovers",
+            "subtitle": "without meat, fish, poultry, or egg (such as cooked vegitables, rice, or potatoes)",
+            "prefix": "Refrigerate",
+            "minimum": 3.0,
+            "maximum": 4.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+            "육류·생선·달걀을 넣지 않은 밥 기준; 건조 곡물·상온 유통 즉석밥은 제외"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 4,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 2,
+      "ingredientName": "잡곡밥",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-174-2-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "COOKED_GRAINS",
+          "stateLabel": "조리한 밥·곡물",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 4,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 174,
+            "name": "Leftovers",
+            "subtitle": "without meat, fish, poultry, or egg (such as cooked vegitables, rice, or potatoes)",
+            "prefix": "Refrigerate",
+            "minimum": 3.0,
+            "maximum": 4.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+            "육류·생선·달걀을 넣지 않은 밥 기준; 건조 곡물·상온 유통 즉석밥은 제외"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 4,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 3,
+      "ingredientName": "고구마",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-422-3-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "RAW_WHOLE",
+          "stateLabel": "자르거나 조리하지 않은 고구마",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 3,
+          "durationUnit": "Weeks",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 422,
+            "name": "Yams/sweet potatoes",
+            "subtitle": null,
+            "prefix": "DOP_Pantry",
+            "minimum": 2.0,
+            "maximum": 3.0,
+            "unit": "Weeks",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 14,
+          "maxDays": 21
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 4,
+      "ingredientName": "감자",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-297-4-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "RAW_WHOLE",
+          "stateLabel": "통감자",
+          "isOpened": false,
+          "durationMin": 1,
+          "durationMax": 2,
+          "durationUnit": "Months",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 297,
+            "name": "Potatoes",
+            "subtitle": null,
+            "prefix": "DOP_Pantry",
+            "minimum": 1.0,
+            "maximum": 2.0,
+            "unit": "Months",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "감자는 서늘한 실온 보관을 우선 권장; 냉장은 조리 시 색·단맛이 달라질 수 있음",
+            "싹·녹변·손상 제품에 적용하지 않음",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        },
+        {
+          "ruleId": "foodkeeper-297-4-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_WHOLE",
+          "stateLabel": "통감자",
+          "isOpened": false,
+          "durationMin": 1,
+          "durationMax": 2,
+          "durationUnit": "Weeks",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 297,
+            "name": "Potatoes",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 1.0,
+            "maximum": 2.0,
+            "unit": "Weeks",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "감자는 서늘한 실온 보관을 우선 권장; 냉장은 조리 시 색·단맛이 달라질 수 있음",
+            "싹·녹변·손상 제품에 적용하지 않음"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 7,
+          "maxDays": 14,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 5,
+      "ingredientName": "퀴노아",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-425-5-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "DRIED",
+          "stateLabel": "조리하지 않은 건조 퀴노아",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 3,
+          "durationUnit": "Years",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 425,
+            "name": "Quinoa",
+            "subtitle": "uncooked",
+            "prefix": "DOP_Pantry",
+            "minimum": 2.0,
+            "maximum": 3.0,
+            "unit": "Years",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        },
+        {
+          "ruleId": "foodkeeper-426-5-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "COOKED_GRAINS",
+          "stateLabel": "조리한 퀴노아",
+          "isOpened": false,
+          "durationMin": 6,
+          "durationMax": 7,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 426,
+            "name": "Quinoa",
+            "subtitle": "cooked",
+            "prefix": "Refrigerate",
+            "minimum": 6.0,
+            "maximum": 7.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 6,
+          "maxDays": 7,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 6,
+      "ingredientName": "보리밥",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-174-6-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "COOKED_GRAINS",
+          "stateLabel": "조리한 밥·곡물",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 4,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 174,
+            "name": "Leftovers",
+            "subtitle": "without meat, fish, poultry, or egg (such as cooked vegitables, rice, or potatoes)",
+            "prefix": "Refrigerate",
+            "minimum": 3.0,
+            "maximum": 4.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+            "육류·생선·달걀을 넣지 않은 밥 기준; 건조 곡물·상온 유통 즉석밥은 제외"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 4,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 7,
+      "ingredientName": "오트밀",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-375-7-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "DRIED",
+          "stateLabel": "조리 전 건조 오트밀",
+          "isOpened": false,
+          "durationMin": 12,
+          "durationMax": 12,
+          "durationUnit": "Months",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 375,
+            "name": "Cereal",
+            "subtitle": "cook before eating (oatmeal, etc.)",
+            "prefix": "DOP_Pantry",
+            "minimum": 12.0,
+            "maximum": 12.0,
+            "unit": "Months",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        },
+        {
+          "ruleId": "foodkeeper-174-7-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "COOKED_GRAINS",
+          "stateLabel": "물로 조리한 오트밀",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 4,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 174,
+            "name": "Leftovers",
+            "subtitle": "without meat, fish, poultry, or egg (such as cooked vegitables, rice, or potatoes)",
+            "prefix": "Refrigerate",
+            "minimum": 3.0,
+            "maximum": 4.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+            "우유·과일·다른 재료를 혼합한 제품은 제외"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 4,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 8,
+      "ingredientName": "메밀면",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-335-8-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "DRIED_NO_EGG",
+          "stateLabel": "달걀을 넣지 않은 건조 면",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 2,
+          "durationUnit": "Years",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 335,
+            "name": "Pasta",
+            "subtitle": "dry, without eggs",
+            "prefix": "DOP_Pantry",
+            "minimum": 2.0,
+            "maximum": 2.0,
+            "unit": "Years",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "메밀면 중 건조 파스타·면류 지침을 적용; 생면·습면·조리면은 제외",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        },
+        {
+          "ruleId": "foodkeeper-177-8-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "COOKED_NOODLES",
+          "stateLabel": "삶은 면",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 5,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 177,
+            "name": "Cooked pasta",
+            "subtitle": null,
+            "prefix": "Refrigerate",
+            "minimum": 3.0,
+            "maximum": 5.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+            "소스·고명·육류 등 다른 재료가 없는 면류 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 5,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 9,
+      "ingredientName": "통밀 식빵",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-461-9-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "COMMERCIAL_BREAD",
+          "stateLabel": "시판 통밀 식빵",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 5,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 461,
+            "name": "Whole wheat bread",
+            "subtitle": "commercially baked & pre-sliced",
+            "prefix": "Pantry",
+            "minimum": 3.0,
+            "maximum": 5.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "가정제조·크림/육류 충전 제품 제외; 냉장은 건조·품질 저하로 권장하지 않음",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 5
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 10,
+      "ingredientName": "통밀 또띠아",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-196-10-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "FLOUR_TORTILLA",
+          "stateLabel": "시판 밀 또띠아",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 3,
+          "durationUnit": "Months",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 196,
+            "name": "Tortillas",
+            "subtitle": "flour",
+            "prefix": "DOP_Pantry",
+            "minimum": 3.0,
+            "maximum": 3.0,
+            "unit": "Months",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "밀 또띠아 범주의 지침을 통밀 제품에 적용; 상온 유통 가능한 미개봉 제품·제품 표시 우선",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 11,
+      "ingredientName": "닭가슴살",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "refrigerated-raw-11",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_FRESH",
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4,
+          "isOpened": false,
+          "minDays": 1,
+          "maxDays": 2,
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "sourceIds": [
+            "US_MEAT",
+            "US_COLD"
+          ],
+          "conditions": [
+            "구입 후 바로 냉장한 날과 실제 입고일이 같음",
+            "0~4°C 냉장 상태를 중단 없이 유지",
+            "냉동·해동·조리·보관 위치 변경 이력이 없음",
+            "포장 제품에 기한이 있으면 직접 입력 우선"
+          ],
+          "limitations": [
+            "범위의 짧은 기간을 보수적인 안내 날짜로 선택하며 통계적 분위수가 아님",
+            "국외 가정 보관 자료로 국내 제품의 표시·실제 상태를 대체하지 않음"
+          ],
+          "durationMin": 1,
+          "durationMax": 2,
+          "durationUnit": "Days",
+          "stateLabel": "조리하지 않은 신선한 생재료",
+          "basis": "PURCHASE",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음"
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_COLD",
+          "US_MEAT"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_COLD",
+          "US_MEAT"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 12,
+      "ingredientName": "두부",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-168-12-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "REFRIGERATED_TOFU",
+          "stateLabel": "냉장 유통 두부",
+          "isOpened": false,
+          "durationMin": 1,
+          "durationMax": 1,
+          "durationUnit": "Weeks",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 168,
+            "name": "Tofu",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 1.0,
+            "maximum": 1.0,
+            "unit": "Weeks",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "미개봉·포장 손상 없는 제품 기준; 멸균 상온 두부·개봉 두부 제외"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 7,
+          "maxDays": 7,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 13,
+      "ingredientName": "달걀",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "refrigerated-raw-13",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_IN_SHELL",
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4,
+          "isOpened": false,
+          "minDays": 21,
+          "maxDays": 35,
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "sourceIds": [
+            "US_EGGS",
+            "US_COLD"
+          ],
+          "conditions": [
+            "구입 후 바로 냉장한 날과 실제 입고일이 같음",
+            "0~4°C 냉장 상태를 중단 없이 유지",
+            "냉동·해동·조리·보관 위치 변경 이력이 없음",
+            "포장 제품에 기한이 있으면 직접 입력 우선"
+          ],
+          "limitations": [
+            "범위의 짧은 기간을 보수적인 안내 날짜로 선택하며 통계적 분위수가 아님",
+            "국외 가정 보관 자료로 국내 제품의 표시·실제 상태를 대체하지 않음"
+          ],
+          "durationMin": 21,
+          "durationMax": 35,
+          "durationUnit": "Days",
+          "stateLabel": "껍질째 생달걀",
+          "basis": "PURCHASE",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음"
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_COLD",
+          "US_EGGS"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_COLD",
+          "US_EGGS"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 14,
+      "ingredientName": "렌틸콩",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-334-14-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "DRIED_LEGUMES",
+          "stateLabel": "건조 콩류",
+          "isOpened": false,
+          "durationMin": 1,
+          "durationMax": 1,
+          "durationUnit": "Years",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 334,
+            "name": "Lentils",
+            "subtitle": "dried",
+            "prefix": "DOP_Pantry",
+            "minimum": 1.0,
+            "maximum": 1.0,
+            "unit": "Years",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        },
+        {
+          "ruleId": "foodkeeper-174-14-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "COOKED_LEGUMES",
+          "stateLabel": "삶은 콩류",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 4,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 174,
+            "name": "Leftovers",
+            "subtitle": "without meat, fish, poultry, or egg (such as cooked vegitables, rice, or potatoes)",
+            "prefix": "Refrigerate",
+            "minimum": 3.0,
+            "maximum": 4.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+            "소스·다른 재료를 혼합하지 않은 삶은 콩 기준; 건조 콩의 기간과 구분"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 4,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 15,
+      "ingredientName": "병아리콩",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-333-15-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "DRIED_LEGUMES",
+          "stateLabel": "건조 콩류",
+          "isOpened": false,
+          "durationMin": 1,
+          "durationMax": 2,
+          "durationUnit": "Years",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 333,
+            "name": "Beans",
+            "subtitle": "dried",
+            "prefix": "DOP_Pantry",
+            "minimum": 1.0,
+            "maximum": 2.0,
+            "unit": "Years",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "병아리콩은 건조 콩류 범주 적용; 삶은 콩·통조림은 제외",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        },
+        {
+          "ruleId": "foodkeeper-174-15-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "COOKED_LEGUMES",
+          "stateLabel": "삶은 콩류",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 4,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 174,
+            "name": "Leftovers",
+            "subtitle": "without meat, fish, poultry, or egg (such as cooked vegitables, rice, or potatoes)",
+            "prefix": "Refrigerate",
+            "minimum": 3.0,
+            "maximum": 4.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 조리한 날이며 조리 후2시간 이내 신속히 식혀 보관한 경우에만 적용",
+            "소스·다른 재료를 혼합하지 않은 삶은 콩 기준; 건조 콩의 기간과 구분"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 4,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 16,
+      "ingredientName": "연어",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "refrigerated-raw-16",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_FRESH",
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4,
+          "isOpened": false,
+          "minDays": 1,
+          "maxDays": 2,
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "sourceIds": [
+            "US_MEAT"
+          ],
+          "conditions": [
+            "구입 후 바로 냉장한 날과 실제 입고일이 같음",
+            "0~4°C 냉장 상태를 중단 없이 유지",
+            "냉동·해동·조리·보관 위치 변경 이력이 없음",
+            "포장 제품에 기한이 있으면 직접 입력 우선"
+          ],
+          "limitations": [
+            "범위의 짧은 기간을 보수적인 안내 날짜로 선택하며 통계적 분위수가 아님",
+            "국외 가정 보관 자료로 국내 제품의 표시·실제 상태를 대체하지 않음",
+            "해산물은 USDA의 일반 생해산물 1~2일 지침을 선택; 다른 표의 긴 기간으로 확대하지 않음"
+          ],
+          "durationMin": 1,
+          "durationMax": 2,
+          "durationUnit": "Days",
+          "stateLabel": "조리하지 않은 신선한 생재료",
+          "basis": "PURCHASE",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음"
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_MEAT"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_MEAT"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 17,
+      "ingredientName": "참치 통조림",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-372-17-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "CANNED_LOW_ACID",
+          "stateLabel": "미개봉 상온 유통 저산성 통조림",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 5,
+          "durationUnit": "Years",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 372,
+            "name": "Canned goods",
+            "subtitle": "low acid (such as meat, poultry, fish, gravy, stew, soups, beans, carrots, corn, pasta, peas, potatoes, spinach)",
+            "prefix": "DOP_Pantry",
+            "minimum": 2.0,
+            "maximum": 5.0,
+            "unit": "Years",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "참치 통조림을 생선 포함 저산성 통조림 범주에 매핑; 찌그러짐·녹·팽창·누수 제품 제외",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 18,
+      "ingredientName": "돼지 안심",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "refrigerated-raw-18",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_WHOLE_CUT",
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4,
+          "isOpened": false,
+          "minDays": 3,
+          "maxDays": 5,
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "sourceIds": [
+            "US_MEAT",
+            "US_COLD"
+          ],
+          "conditions": [
+            "구입 후 바로 냉장한 날과 실제 입고일이 같음",
+            "0~4°C 냉장 상태를 중단 없이 유지",
+            "냉동·해동·조리·보관 위치 변경 이력이 없음",
+            "포장 제품에 기한이 있으면 직접 입력 우선"
+          ],
+          "limitations": [
+            "범위의 짧은 기간을 보수적인 안내 날짜로 선택하며 통계적 분위수가 아님",
+            "국외 가정 보관 자료로 국내 제품의 표시·실제 상태를 대체하지 않음"
+          ],
+          "durationMin": 3,
+          "durationMax": 5,
+          "durationUnit": "Days",
+          "stateLabel": "조리·분쇄하지 않은 생통고기",
+          "basis": "PURCHASE",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음"
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_COLD",
+          "US_MEAT"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_COLD",
+          "US_MEAT"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 19,
+      "ingredientName": "소고기 우둔살",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "refrigerated-raw-19",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_WHOLE_CUT",
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4,
+          "isOpened": false,
+          "minDays": 3,
+          "maxDays": 5,
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "sourceIds": [
+            "US_MEAT",
+            "US_COLD"
+          ],
+          "conditions": [
+            "구입 후 바로 냉장한 날과 실제 입고일이 같음",
+            "0~4°C 냉장 상태를 중단 없이 유지",
+            "냉동·해동·조리·보관 위치 변경 이력이 없음",
+            "포장 제품에 기한이 있으면 직접 입력 우선"
+          ],
+          "limitations": [
+            "범위의 짧은 기간을 보수적인 안내 날짜로 선택하며 통계적 분위수가 아님",
+            "국외 가정 보관 자료로 국내 제품의 표시·실제 상태를 대체하지 않음"
+          ],
+          "durationMin": 3,
+          "durationMax": 5,
+          "durationUnit": "Days",
+          "stateLabel": "조리·분쇄하지 않은 생통고기",
+          "basis": "PURCHASE",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음"
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_COLD",
+          "US_MEAT"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_COLD",
+          "US_MEAT"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 20,
+      "ingredientName": "새우",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "refrigerated-raw-20",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_FRESH",
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4,
+          "isOpened": false,
+          "minDays": 1,
+          "maxDays": 2,
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "sourceIds": [
+            "US_MEAT"
+          ],
+          "conditions": [
+            "구입 후 바로 냉장한 날과 실제 입고일이 같음",
+            "0~4°C 냉장 상태를 중단 없이 유지",
+            "냉동·해동·조리·보관 위치 변경 이력이 없음",
+            "포장 제품에 기한이 있으면 직접 입력 우선"
+          ],
+          "limitations": [
+            "범위의 짧은 기간을 보수적인 안내 날짜로 선택하며 통계적 분위수가 아님",
+            "국외 가정 보관 자료로 국내 제품의 표시·실제 상태를 대체하지 않음",
+            "해산물은 USDA의 일반 생해산물 1~2일 지침을 선택; 다른 표의 긴 기간으로 확대하지 않음"
+          ],
+          "durationMin": 1,
+          "durationMax": 2,
+          "durationUnit": "Days",
+          "stateLabel": "조리하지 않은 신선한 생재료",
+          "basis": "PURCHASE",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음"
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_MEAT"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_MEAT"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 21,
+      "ingredientName": "고등어",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "refrigerated-raw-21",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_FRESH",
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4,
+          "isOpened": false,
+          "minDays": 1,
+          "maxDays": 2,
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "sourceIds": [
+            "US_MEAT"
+          ],
+          "conditions": [
+            "구입 후 바로 냉장한 날과 실제 입고일이 같음",
+            "0~4°C 냉장 상태를 중단 없이 유지",
+            "냉동·해동·조리·보관 위치 변경 이력이 없음",
+            "포장 제품에 기한이 있으면 직접 입력 우선"
+          ],
+          "limitations": [
+            "범위의 짧은 기간을 보수적인 안내 날짜로 선택하며 통계적 분위수가 아님",
+            "국외 가정 보관 자료로 국내 제품의 표시·실제 상태를 대체하지 않음",
+            "해산물은 USDA의 일반 생해산물 1~2일 지침을 선택; 다른 표의 긴 기간으로 확대하지 않음"
+          ],
+          "durationMin": 1,
+          "durationMax": 2,
+          "durationUnit": "Days",
+          "stateLabel": "조리하지 않은 신선한 생재료",
+          "basis": "PURCHASE",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음"
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_MEAT"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_MEAT"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 22,
+      "ingredientName": "대구",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "refrigerated-raw-22",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_FRESH",
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4,
+          "isOpened": false,
+          "minDays": 1,
+          "maxDays": 2,
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "sourceIds": [
+            "US_MEAT"
+          ],
+          "conditions": [
+            "구입 후 바로 냉장한 날과 실제 입고일이 같음",
+            "0~4°C 냉장 상태를 중단 없이 유지",
+            "냉동·해동·조리·보관 위치 변경 이력이 없음",
+            "포장 제품에 기한이 있으면 직접 입력 우선"
+          ],
+          "limitations": [
+            "범위의 짧은 기간을 보수적인 안내 날짜로 선택하며 통계적 분위수가 아님",
+            "국외 가정 보관 자료로 국내 제품의 표시·실제 상태를 대체하지 않음",
+            "해산물은 USDA의 일반 생해산물 1~2일 지침을 선택; 다른 표의 긴 기간으로 확대하지 않음"
+          ],
+          "durationMin": 1,
+          "durationMax": 2,
+          "durationUnit": "Days",
+          "stateLabel": "조리하지 않은 신선한 생재료",
+          "basis": "PURCHASE",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음"
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_MEAT"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_MEAT"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 23,
+      "ingredientName": "그릭요거트",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-33-23-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "REFRIGERATED_YOGURT",
+          "stateLabel": "시판 냉장 요거트",
+          "isOpened": false,
+          "durationMin": 1,
+          "durationMax": 2,
+          "durationUnit": "Weeks",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 33,
+            "name": "Yogurt",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 1.0,
+            "maximum": 2.0,
+            "unit": "Weeks",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "그릭요거트는 요거트 범주 적용; 미개봉·제품 표시 기한 우선·자가제조 제외"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 7,
+          "maxDays": 14,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 24,
+      "ingredientName": "시금치",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-291-24-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "조리하지 않은 시금치",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 7,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 291,
+            "name": "Lettuce",
+            "subtitle": "leaf, spinach",
+            "prefix": "DOP_Refrigerate",
+            "minimum": 3.0,
+            "maximum": 7.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 7,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 25,
+      "ingredientName": "애호박",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-302-25-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "조리하지 않은 통애호박",
+          "isOpened": false,
+          "durationMin": 4,
+          "durationMax": 5,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 302,
+            "name": "Squash",
+            "subtitle": "summer and zucchini",
+            "prefix": "DOP_Refrigerate",
+            "minimum": 4.0,
+            "maximum": 5.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 4,
+          "maxDays": 5,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 26,
+      "ingredientName": "토마토",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "aces-ripe-tomato-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RIPE_WHOLE",
+          "stateLabel": "익은 통토마토",
+          "isOpened": false,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4,
+          "minDays": 7,
+          "maxDays": 7,
+          "durationMin": 7,
+          "durationMax": 7,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고 시 이미 익은 통토마토를 바로 보관한 날 기준",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_ACES"
+          ],
+          "conditions": [
+            "완숙한 통토마토 기준; 덜 익은 토마토·잘라 둔 토마토 제외",
+            "토마토는 실온에서 익힌 뒤 보관하며 냉장 시 맛이 달라질 수 있음"
+          ],
+          "limitations": [
+            "가정용 보관 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 날짜가 있으면 우선함"
+          ]
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_ACES"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_ACES"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 27,
+      "ingredientName": "브로콜리",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-276-27-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "조리하지 않은 브로콜리",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 5,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 276,
+            "name": "Broccoli and broccoli raab (rapini)",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 3.0,
+            "maximum": 5.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 5,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 28,
+      "ingredientName": "양송이버섯",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-292-28-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "생양송이버섯",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 7,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 292,
+            "name": "Mushrooms",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 3.0,
+            "maximum": 7.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 7,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 29,
+      "ingredientName": "당근",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-279-29-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "손상 없는 생당근",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 3,
+          "durationUnit": "Weeks",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 279,
+            "name": "Carrots, parsnips",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 2.0,
+            "maximum": 3.0,
+            "unit": "Weeks",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 14,
+          "maxDays": 21,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 30,
+      "ingredientName": "파프리카",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-296-30-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "자르지 않은 생파프리카",
+          "isOpened": false,
+          "durationMin": 4,
+          "durationMax": 14,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 296,
+            "name": "Peppers",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 4.0,
+            "maximum": 14.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 4,
+          "maxDays": 14,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 31,
+      "ingredientName": "양배추",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-278-31-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "자르지 않은 통양배추",
+          "isOpened": false,
+          "durationMin": 1,
+          "durationMax": 2,
+          "durationUnit": "Weeks",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 278,
+            "name": "Cabbage",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 1.0,
+            "maximum": 2.0,
+            "unit": "Weeks",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 7,
+          "maxDays": 14,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 32,
+      "ingredientName": "깻잎",
+      "status": "GUIDANCE_ONLY",
+      "rules": [],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "KR_PERILLA_LEAF"
+        ],
+        "reason": "깻잎은 품종·포장·저온장해에 따라 보관 기간이 달라 고정 날짜를 계산하지 않습니다. 제품 안내를 확인해 직접 입력해 주세요."
+      },
+      "guidance": {
+        "type": "CONDITION_SPECIFIC",
+        "message": "깻잎은 품종·포장·저온장해에 따라 보관 기간이 달라 고정 날짜를 계산하지 않습니다. 제품 안내를 확인해 직접 입력해 주세요.",
+        "sourceIds": [
+          "KR_PERILLA_LEAF"
+        ],
+        "conditions": [
+          "다른 잎채소의 기간을 깻잎에 일괄 적용하지 않음",
+          "수확·수출 저장시험을 가정 입고 후 기간으로 전용하지 않음"
+        ]
+      }
+    },
+    {
+      "ingredientId": 33,
+      "ingredientName": "대파",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-295-33-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "생대파",
+          "isOpened": false,
+          "durationMin": 1,
+          "durationMax": 1,
+          "durationUnit": "Weeks",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 295,
+            "name": "Onions",
+            "subtitle": "spring or green",
+            "prefix": "DOP_Refrigerate",
+            "minimum": 1.0,
+            "maximum": 1.0,
+            "unit": "Weeks",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 7,
+          "maxDays": 7,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 34,
+      "ingredientName": "양파",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-294-34-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "껍질 있는 통양파",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 2,
+          "durationUnit": "Months",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 294,
+            "name": "Onions",
+            "subtitle": "yellow, white, red, etc.",
+            "prefix": "DOP_Refrigerate",
+            "minimum": 2.0,
+            "maximum": 2.0,
+            "unit": "Months",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        },
+        {
+          "ruleId": "foodkeeper-294-34-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "RAW_WHOLE",
+          "stateLabel": "껍질 있는 통양파",
+          "isOpened": false,
+          "durationMin": 1,
+          "durationMax": 1,
+          "durationUnit": "Months",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 294,
+            "name": "Onions",
+            "subtitle": "yellow, white, red, etc.",
+            "prefix": "DOP_Pantry",
+            "minimum": 1.0,
+            "maximum": 1.0,
+            "unit": "Months",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 35,
+      "ingredientName": "청경채",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-275-35-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "생청경채",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 3,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 275,
+            "name": "Bok choy",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 2.0,
+            "maximum": 3.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 2,
+          "maxDays": 3,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 36,
+      "ingredientName": "느타리버섯",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-292-36-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "생느타리버섯",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 7,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 292,
+            "name": "Mushrooms",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 3.0,
+            "maximum": 7.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 7,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 37,
+      "ingredientName": "가지",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-284-37-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "생가지",
+          "isOpened": false,
+          "durationMin": 4,
+          "durationMax": 7,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 284,
+            "name": "Eggplant",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 4.0,
+            "maximum": 7.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 4,
+          "maxDays": 7,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 38,
+      "ingredientName": "바나나",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-251-38-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RIPE_WHOLE",
+          "stateLabel": "익은 통바나나",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 3,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 251,
+            "name": "Bananas",
+            "subtitle": null,
+            "prefix": "Refrigerate",
+            "minimum": 3.0,
+            "maximum": 3.0,
+            "unit": "Days",
+            "tip": "Timeline for refrigerator applies to ripe fruit; skin will blacken."
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "입고 시 이미 익은 과일에만 적용; 껍질이 검어질 수 있으며 덜 익은 바나나에는 적용하지 않음"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 3,
+          "maxDays": 3,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 39,
+      "ingredientName": "사과",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-248-39-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "자르지 않은 생사과",
+          "isOpened": false,
+          "durationMin": 4,
+          "durationMax": 6,
+          "durationUnit": "Weeks",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 248,
+            "name": "Apples",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 4.0,
+            "maximum": 6.0,
+            "unit": "Weeks",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 28,
+          "maxDays": 42,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        },
+        {
+          "ruleId": "foodkeeper-248-39-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "RAW_WHOLE",
+          "stateLabel": "자르지 않은 생사과",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 3,
+          "durationUnit": "Weeks",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 248,
+            "name": "Apples",
+            "subtitle": null,
+            "prefix": "DOP_Pantry",
+            "minimum": 3.0,
+            "maximum": 3.0,
+            "unit": "Weeks",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 21,
+          "maxDays": 21
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 40,
+      "ingredientName": "블루베리",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-254-40-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "생블루베리",
+          "isOpened": false,
+          "durationMin": 1,
+          "durationMax": 2,
+          "durationUnit": "Weeks",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 254,
+            "name": "Blueberries",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 1.0,
+            "maximum": 2.0,
+            "unit": "Weeks",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 7,
+          "maxDays": 14,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 41,
+      "ingredientName": "호두",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-446-41-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "RAW_NUTS",
+          "stateLabel": "생호두",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 4,
+          "durationUnit": "Weeks",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 446,
+            "name": "Walnuts",
+            "subtitle": "shell or no shell",
+            "prefix": "DOP_Pantry",
+            "minimum": 2.0,
+            "maximum": 4.0,
+            "unit": "Weeks",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "통/깐 호두 기준; 가공·조미 제품은 표시 우선",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 14,
+          "maxDays": 28
+        },
+        {
+          "ruleId": "foodkeeper-446-41-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_NUTS",
+          "stateLabel": "생호두",
+          "isOpened": false,
+          "durationMin": 9,
+          "durationMax": 12,
+          "durationUnit": "Months",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 446,
+            "name": "Walnuts",
+            "subtitle": "shell or no shell",
+            "prefix": "DOP_Refrigerate",
+            "minimum": 9.0,
+            "maximum": 12.0,
+            "unit": "Months",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "밀폐·습기 방지·가공제품 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 42,
+      "ingredientName": "딸기",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-481-42-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "RAW_PRODUCE",
+          "stateLabel": "생딸기",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 3,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 481,
+            "name": "Strawberries",
+            "subtitle": null,
+            "prefix": "DOP_Refrigerate",
+            "minimum": 2.0,
+            "maximum": 3.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "종·품종별 개별 실험값이 아닌 원문 식품 범주 기준; 가공·절단·세척 포장 제품의 표시 우선"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 2,
+          "maxDays": 3,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 43,
+      "ingredientName": "두유",
+      "status": "GUIDANCE_ONLY",
+      "rules": [],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER",
+          "KR_LABEL"
+        ],
+        "reason": "두유는 제품에 표시된 소비기한과 보관 방법을 우선해 입력해 주세요."
+      },
+      "guidance": {
+        "type": "PRODUCT_LABEL",
+        "message": "두유는 제품에 표시된 소비기한과 보관 방법을 우선해 입력해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER",
+          "KR_LABEL"
+        ],
+        "conditions": [
+          "미개봉 냉장 제품은 표시 기한 기준",
+          "개봉 후7~10일 지침은 개봉일이 필요하며 입고일부터 계산하지 않음",
+          "냉장 제품과 멸균 상온 제품 구분"
+        ]
+      }
+    },
+    {
+      "ingredientId": 44,
+      "ingredientName": "우유",
+      "status": "GUIDANCE_ONLY",
+      "rules": [],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER",
+          "KR_LABEL"
+        ],
+        "reason": "우유는 제품에 표시된 소비기한을 입력해 주세요. 제조·살균 방식이 달라 입고일만으로 정하지 않습니다."
+      },
+      "guidance": {
+        "type": "PRODUCT_LABEL",
+        "message": "우유는 제품에 표시된 소비기한을 입력해 주세요. 제조·살균 방식이 달라 입고일만으로 정하지 않습니다.",
+        "sourceIds": [
+          "US_FOODKEEPER",
+          "KR_LABEL"
+        ],
+        "conditions": [
+          "미개봉 냉장 우유의 공식 기준은 제품 표시 기한",
+          "멸균유·초고온살균유·일반 우유를 구분",
+          "제품 표시 온도와 기한 우선"
+        ]
+      }
+    },
+    {
+      "ingredientId": 45,
+      "ingredientName": "레몬즙",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-448-45-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "COMMERCIAL_JUICE",
+          "stateLabel": "상온 유통 미개봉 레몬즙",
+          "isOpened": false,
+          "durationMin": 12,
+          "durationMax": 18,
+          "durationUnit": "Months",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 448,
+            "name": "Lemon juice",
+            "subtitle": null,
+            "prefix": "DOP_Pantry",
+            "minimum": 12.0,
+            "maximum": 18.0,
+            "unit": "Months",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "시판 보존 처리 병제품에만 적용; 생레몬즙 제외",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        },
+        {
+          "ruleId": "foodkeeper-536-45-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "FRESH_JUICE",
+          "stateLabel": "갓 짠 레몬즙",
+          "isOpened": false,
+          "durationMin": 6,
+          "durationMax": 6,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 해당 형태로 준비한 날과 같고 바로 보관한 경우에만 적용",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 536,
+            "name": "Lemon juice",
+            "subtitle": "fresh squeezed",
+            "prefix": "Refrigerate",
+            "minimum": 6.0,
+            "maximum": 6.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 해당 형태로 준비한 날과 같고 바로 보관한 경우에만 적용",
+            "시판 제품은 제품 표시 기한을 우선하며 생과즙 기준을 전용하지 않음"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 6,
+          "maxDays": 6,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 46,
+      "ingredientName": "현미식초",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-361-46-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "COMMERCIAL_VINEGAR",
+          "stateLabel": "시판 현미식초",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 2,
+          "durationUnit": "Years",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 361,
+            "name": "Vinegar",
+            "subtitle": null,
+            "prefix": "DOP_Pantry",
+            "minimum": 2.0,
+            "maximum": 2.0,
+            "unit": "Years",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "식초 범주의 품질 지침 적용; 수제 희석·혼합 식초 제외",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 47,
+      "ingredientName": "참기름",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-612-47-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "UNOPENED_OIL",
+          "stateLabel": "미개봉 참기름",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 2,
+          "durationUnit": "Years",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 612,
+            "name": "Sesame oil",
+            "subtitle": null,
+            "prefix": "DOP_Pantry",
+            "minimum": 2.0,
+            "maximum": 2.0,
+            "unit": "Years",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "개봉 후 기간과 구분; 제품 표시·직사광선 차단·서늘한 보관 우선",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 48,
+      "ingredientName": "들기름",
+      "status": "GUIDANCE_ONLY",
+      "rules": [],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "KR_PERILLA"
+        ],
+        "reason": "들기름은 개봉 후1~2개월 기준입니다. 개봉일을 확인한 후 직접 입력해 주세요."
+      },
+      "guidance": {
+        "type": "OPENING_DATE_REQUIRED",
+        "message": "들기름은 개봉 후1~2개월 기준입니다. 개봉일을 확인한 후 직접 입력해 주세요.",
+        "sourceIds": [
+          "KR_PERILLA"
+        ],
+        "conditions": [
+          "빛을 차단하고0~5°C 냉장 보관",
+          "입고일을 개봉일·착유일로 간주하지 않음",
+          "미개봉 제품은 표시 기한 우선"
+        ]
+      }
+    },
+    {
+      "ingredientId": 49,
+      "ingredientName": "다진 마늘",
+      "status": "GUIDANCE_ONLY",
+      "rules": [],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "KR_GARLIC",
+          "KR_LABEL"
+        ],
+        "reason": "다진 마늘은 제품의 보관 방법·표시 기한을 확인해 입력해 주세요. 직접 다진 경우 일반 제품 기간을 적용하지 않습니다."
+      },
+      "guidance": {
+        "type": "PRODUCT_LABEL",
+        "message": "다진 마늘은 제품의 보관 방법·표시 기한을 확인해 입력해 주세요. 직접 다진 경우 일반 제품 기간을 적용하지 않습니다.",
+        "sourceIds": [
+          "KR_GARLIC",
+          "KR_LABEL"
+        ],
+        "conditions": [
+          "생다진 마늘·살균 병제품·냉동 제품 구분",
+          "통마늘·보존 처리 병제품 기간을 생다진 마늘에 전용하지 않음",
+          "장기 보관은 소분 냉동하되 기한을 임의 연장하지 않음"
+        ]
+      }
+    },
+    {
+      "ingredientId": 50,
+      "ingredientName": "김가루",
+      "status": "GUIDANCE_ONLY",
+      "rules": [],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "KR_LABEL"
+        ],
+        "reason": "김가루는 조미·가공·포장에 따라 달라 제품 표시 기한을 입력해 주세요."
+      },
+      "guidance": {
+        "type": "PRODUCT_LABEL",
+        "message": "김가루는 조미·가공·포장에 따라 달라 제품 표시 기한을 입력해 주세요.",
+        "sourceIds": [
+          "KR_LABEL"
+        ],
+        "conditions": [
+          "기름·소금 첨가 여부와 개봉 상태에 따라 다름",
+          "습기·직사광선을 피하고 밀봉",
+          "검증되지 않은 통김·건조채소 기간으로 대체하지 않음"
+        ]
+      }
+    },
+    {
+      "ingredientId": 51,
+      "ingredientName": "간 생강",
+      "status": "GUIDANCE_ONLY",
+      "rules": [],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER",
+          "KR_LABEL"
+        ],
+        "reason": "간 생강은 제품 표시 기한을 확인해 입력해 주세요. 생강 뿌리의 기간을 적용하지 않습니다."
+      },
+      "guidance": {
+        "type": "PRODUCT_LABEL",
+        "message": "간 생강은 제품 표시 기한을 확인해 입력해 주세요. 생강 뿌리의 기간을 적용하지 않습니다.",
+        "sourceIds": [
+          "US_FOODKEEPER",
+          "KR_LABEL"
+        ],
+        "conditions": [
+          "갓 간 생강·살균 가공품·냉동 제품 구분",
+          "통생강의 보관 기간을 다진 제품에 적용하지 않음",
+          "제조·개봉 시점과 보관 방법 확인"
+        ]
+      }
+    },
+    {
+      "ingredientId": 52,
+      "ingredientName": "바질",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-509-52-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "FRESH_HERBS",
+          "stateLabel": "신선한 바질",
+          "isOpened": false,
+          "durationMin": 5,
+          "durationMax": 5,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 509,
+            "name": "Basil",
+            "subtitle": "fresh",
+            "prefix": "Pantry",
+            "minimum": 5.0,
+            "maximum": 5.0,
+            "unit": "Days",
+            "tip": "Keep stems in water."
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "줄기를 물에 꽂은 보관 기준; 건조 바질 제외; 냉장은 변색 가능해 권장 날짜를 제시하지 않음",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 5,
+          "maxDays": 5
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 53,
+      "ingredientName": "파슬리",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-611-53-fridge",
+          "storageLocation": "FRIDGE",
+          "foodState": "FRESH_HERBS",
+          "stateLabel": "신선한 파슬리",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 3,
+          "durationUnit": "Days",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "CONDITIONAL_REFERENCE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 611,
+            "name": "Parsley",
+            "subtitle": "fresh",
+            "prefix": "Refrigerate",
+            "minimum": 2.0,
+            "maximum": 3.0,
+            "unit": "Days",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "건조 파슬리·조리 제품 제외"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ],
+          "minDays": 2,
+          "maxDays": 3,
+          "minTemperatureC": 0,
+          "maxTemperatureC": 4
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 54,
+      "ingredientName": "꿀",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-345-54-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "COMMERCIAL_HONEY",
+          "stateLabel": "밀봉된 시판 꿀",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 2,
+          "durationUnit": "Years",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 345,
+            "name": "Honey",
+            "subtitle": null,
+            "prefix": "DOP_Pantry",
+            "minimum": 2.0,
+            "maximum": 2.0,
+            "unit": "Years",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "품질 보관 지침이며 실제 안전 종료일이 아님; 희석 꿀·혼합제품 제외",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 55,
+      "ingredientName": "올리브유",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-227-55-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "UNOPENED_OIL",
+          "stateLabel": "미개봉 올리브유",
+          "isOpened": false,
+          "durationMin": 6,
+          "durationMax": 12,
+          "durationUnit": "Months",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 227,
+            "name": "Oils",
+            "subtitle": "olive or vegetable",
+            "prefix": "DOP_Pantry",
+            "minimum": 6.0,
+            "maximum": 12.0,
+            "unit": "Months",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "올리브/식물성 기름 범주·제품 표시 우선; 개봉 후 기간으로 사용하지 않음",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 56,
+      "ingredientName": "간장",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-360-56-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "COMMERCIAL_SOY_SAUCE",
+          "stateLabel": "상온 유통 미개봉 시판 간장",
+          "isOpened": false,
+          "durationMin": 3,
+          "durationMax": 3,
+          "durationUnit": "Years",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 360,
+            "name": "Soy sauce or teriyaki sauce",
+            "subtitle": null,
+            "prefix": "DOP_Pantry",
+            "minimum": 3.0,
+            "maximum": 3.0,
+            "unit": "Years",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "개봉·희석·자가제조 간장은 제외; 품질 지침·제품 표시 우선",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 57,
+      "ingredientName": "물",
+      "status": "GUIDANCE_ONLY",
+      "rules": [],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER",
+          "US_WATER"
+        ],
+        "reason": "밀봉 생수는 일괄 권장 날짜를 만들지 않습니다. 제품에 표시된 기한이 있으면 입력해 주세요."
+      },
+      "guidance": {
+        "type": "NO_FIXED_PERIOD",
+        "message": "밀봉 생수는 일괄 권장 날짜를 만들지 않습니다. 제품에 표시된 기한이 있으면 입력해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER",
+          "US_WATER"
+        ],
+        "conditions": [
+          "미개봉 시판 생수 기준; 개봉한 물·끓인 물·자가 충전 용수 제외",
+          "직사광선·고온·화학물질 주변을 피함",
+          "비상용 자가 충전 용수 교체주기를 일반 생수에 적용하지 않음"
+        ]
+      }
+    },
+    {
+      "ingredientId": 58,
+      "ingredientName": "후추",
+      "status": "PARTIAL",
+      "rules": [
+        {
+          "ruleId": "foodkeeper-469-58-pantry",
+          "storageLocation": "PANTRY",
+          "foodState": "DRIED_SPICE",
+          "stateLabel": "시판 분말 후추",
+          "isOpened": false,
+          "durationMin": 2,
+          "durationMax": 2,
+          "durationUnit": "Years",
+          "periodAnchor": "STOCKED_ON_COLD_STORAGE_START",
+          "anchorCondition": "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+          "basis": "PURCHASE",
+          "sourceIds": [
+            "US_FOODKEEPER"
+          ],
+          "sourceRecord": {
+            "productId": 469,
+            "name": "Black pepper",
+            "subtitle": "ground, dried, commercially bottled or purchased in bulk",
+            "prefix": "DOP_Pantry",
+            "minimum": 2.0,
+            "maximum": 2.0,
+            "unit": "Years",
+            "tip": null
+          },
+          "conditions": [
+            "입고일은 구입 후 바로 보관을 시작한 날과 같음",
+            "건조 분말 제품의 품질 기준이며 생후추·혼합 양념 제외",
+            "직사광선·열·습기를 피한 서늘하고 건조한 보관 기준"
+          ],
+          "limitations": [
+            "권장 범위는 신선도·품질 안내이며 식품 안전성을 보장하지 않음",
+            "포장에 표시된 기한과 더 짧은 제품 안내를 우선함"
+          ]
+        }
+      ],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "명시된 식품 상태·보관 방식·기준 시점에서만 날짜 계산; 다른 조건은 안내·직접 입력"
+      },
+      "guidance": {
+        "type": "STORAGE_CONDITION_REQUIRED",
+        "message": "선택한 보관 방법의 기준이 없습니다. 제품 표시를 확인하거나 다른 보관 기준을 확인해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "권장 날짜는 식품 상태·보관 방법이 기준과 같은 경우에만 사용"
+        ]
+      }
+    },
+    {
+      "ingredientId": 59,
+      "ingredientName": "소금",
+      "status": "GUIDANCE_ONLY",
+      "rules": [],
+      "review": {
+        "checkedOn": "2026-12-02",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "reason": "일반 건조 소금은 고정 권장 날짜가 없습니다. 표시 기한이 있는 제품은 해당 날짜를 입력해 주세요."
+      },
+      "guidance": {
+        "type": "NO_FIXED_PERIOD",
+        "message": "일반 건조 소금은 고정 권장 날짜가 없습니다. 표시 기한이 있는 제품은 해당 날짜를 입력해 주세요.",
+        "sourceIds": [
+          "US_FOODKEEPER"
+        ],
+        "conditions": [
+          "식탁용·일반·요오드 첨가 건조 소금 기준",
+          "습기·오염을 피하고 밀폐 보관",
+          "혼합 조미소금·수분이 많은 제품은 표시 기한 우선"
+        ]
+      }
+    }
+  ],
+  "counts": {
+    "total": 59,
+    "dateSupported": 50,
+    "guidanceOnly": 9,
+    "unsupported": 0,
+    "warning": "59종 처리=50종 조건부 날짜+9종 근거별 안내. 모든59종·모든보관조건의 자동 날짜 지원을 뜻하지 않음"
+  }
+}

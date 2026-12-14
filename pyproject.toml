@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mealfit-expiry"
+version = "0.1.0"
+description = "MealFit 영수증 품목의 권장 보관 날짜 예측 모델 (규칙 기반)"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40"]
+dev = ["pytest>=8", "streamlit>=1.40"]
+# 영수증 사진 OCR (기존 MEALFIT_DL_LLM과 같은 버전). 모델은 `python -m mealfit_expiry ocr-setup`으로 받는다.
+ocr = ["paddleocr==3.3.2", "paddlepaddle==3.2.2", "pillow>=10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mealfit_expiry = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

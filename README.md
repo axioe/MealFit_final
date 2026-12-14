@@ -1,8 +1,109 @@
-# MealFit 식재료 재구매 예측
+# MealFit 식재료 권장 보관 날짜 예측 모델
+
+영수증 품목 원문과 보관 조건을 받아 표준 식재료를 찾고, 기준표에 따른 **권장 보관 날짜** 또는 **다음에 확인할 정보**를 반환하는 규칙 기반 모델입니다. 앞단에 영수증 사진을 읽는 딥러닝 OCR(PaddleOCR)을 선택적으로 붙일 수 있습니다.
+
+- 설계: [docs/SDD.md](docs/SDD.md)
+- 재사용 자산 출처: [docs/ASSETS.md](docs/ASSETS.md)
+- 검증 보고: [docs/EVALUATION.md](docs/EVALUATION.md)
+- **인도 문서 (실행 명령·성능표·인수 재현 절차·미결 사항): [docs/HANDOFF.md](docs/HANDOFF.md)**
+- 프로젝트 산출물 보고서 (배경·과정·결과·트러블슈팅): [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md)
+- 영수증 사진 OCR (구조·한계·평가): [docs/OCR.md](docs/OCR.md)
+- 기준표 버전: `storage-rules-20261202-v2` (표준 59종 = 조건부 날짜 50종 + 안내 9종)
+
+> 권장 보관 날짜는 식재료와 보관 조건을 기준으로 산정한 값입니다. 실제 제품의 소비기한이나 식품의 안전성을 보장하지 않습니다.
+
+## 진행 상황
+
+| 단계 (SDD 12장) | 상태 |
+|---|---|
+| 1일 차 오전 — 골격, 기준표 반입·검증, 날짜 계산 | 완료 |
+| 1일 차 오후 — 정규화, 별칭 매칭, 판정 엔진, CLI, 인수 사례 7건 | 완료 (별칭은 기획 승인 전 draft) |
+| 2일 차 오전 — Streamlit 화면, 수동 수정·재계산, 패리티 테스트 | 완료 |
+| 2일 차 오후 — 평가 스크립트, 성능표, 인수 재현, 인도 문서 | 완료 (실제 영수증 평가는 자료 대기) |
+| 후속 — 영수증 사진 OCR (PaddleOCR) | 완료 (합성 이미지 평가, 실제 사진 미측정) |
+
+## 로컬 실행
+
+Python 3.12 이상.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+python -m pytest
+```
+
+설치 없이 테스트만 돌릴 때는 `python -m pytest`만 실행해도 됩니다(`pyproject.toml`이 `src`를 경로에 추가).
+
+### 예측
+
+```powershell
+python -m mealfit_expiry predict --text "유정란 10구\n우유 1L" --purchase-date 2026-12-01
+python -m mealfit_expiry predict --input receipt.json --output result.json
+python -m mealfit_expiry coverage
+python -m mealfit_expiry acceptance   # PRD 인수 사례 7건 재현
+```
+
+```python
+from mealfit_expiry import ItemInput, ReceiptInput, predict_receipt
+
+results = predict_receipt(ReceiptInput(purchase_date="2026-12-01", items=[
+    ItemInput("유정란 10구", storage_location="FRIDGE", condition_confirmed=True, storage_started_on_purchase=True),
+]))
+results[0].date        # '2026-12-22'
+results[0].to_dict()   # 원문·자동/적용 표준명·상태·근거·기준표 버전
+```
+
+### 시연 화면 (Streamlit)
+
+```powershell
+streamlit run app/streamlit_app.py
+```
+
+① 영수증 텍스트를 붙여넣고 공통 구매일을 고릅니다(모르면 비워 둠). ② 품목별로 보관 장소·조건 확인·구매 직후 보관 여부·표시 기한·표준명 수정을 고릅니다. 보관 장소를 고르면 그 규칙의 조건을 볼 수 있습니다. ③ '예측하기'를 누르면 결과 표에 **첫 자동 판정**과 **현재 결과**가 나란히 보이고, 표준명을 고친 행에는 '사용자 수정'이 표시됩니다. 입력을 바꾸고 아직 다시 계산하지 않았으면 '직전 결과' 경고가 뜹니다.
+
+화면은 입력만 모으고 판정은 `predict_receipt()`가 합니다. `tests/test_streamlit_parity.py`가 인수 사례 입력을 화면 위젯으로 넣어 두 결과가 같은지 확인합니다.
+
+### 영수증 사진 OCR (선택)
+
+```powershell
+pip install -e ".[ocr]"                    # PaddleOCR 3.3.2 + PaddlePaddle 3.2.2 (CPU)
+python -m mealfit_expiry ocr-setup         # 모델 2개 받기 (최초 1회, ~/.mealfit/ocr-models)
+python -m mealfit_expiry ocr receipt.jpg   # 사진 → 품목 줄 + 구매일 후보
+python eval/ocr_eval.py                    # 합성 영수증 이미지로 OCR 평가
+```
+
+기본 인식 모델은 `korean_PP-OCRv5_mobile_rec`입니다(흐린 사진에서 v3보다 정확, 약 2배 느림). `--rec-model korean_PP-OCRv3_mobile_rec` 또는 환경 변수 `MEALFIT_OCR_REC_MODEL`로 v3를 고를 수 있습니다. 두 모델을 다 받아 두면 `python eval/ocr_eval.py`가 항목별 비교 리포트(`eval/reports/…-compare.md`)까지 만듭니다.
+
+화면의 '사진에서 읽기'는 읽은 품목 줄과 구매일을 입력란에 채웁니다. 사용자가 확인·수정한 뒤 예측하며, 판정은 텍스트 입력과 같은 규칙 모델이 합니다. 자세한 내용은 [docs/OCR.md](docs/OCR.md)에 있습니다.
+
+### 평가·비교
+
+```powershell
+python eval/evaluate.py
+```
+
+`eval/data/` 아래 JSONL을 모두 읽어 본 모델과 비교 시스템(부분 일치·유사도 식별 변형, 기존 코드 경로)을 채점하고 `eval/reports/`에 리포트를 씁니다. 결과 해석은 [docs/EVALUATION.md](docs/EVALUATION.md)에 있습니다. 실제 영수증 정답은 [eval/templates/](eval/templates/README.md)의 CSV 양식으로 받아 `python eval/import_csv.py`로 변환합니다.
+
+### 저수준 API
+
+```python
+from datetime import date
+from mealfit_expiry import load_rule_table, period_dates
+
+table = load_rule_table()                       # 버전·SHA-256 검증 후 로드
+rule = table.by_name("달걀").rule_for("FRIDGE")
+period_dates(date(2026, 12, 1), rule.duration_min, rule.duration_max, rule.duration_unit)
+# (date(2026, 12, 22), date(2027, 1, 5))
+```
+
+---
+
+## MealFit 식재료 재구매 예측
 
 장보기 당일 마감 재고와 개인 사용 이력으로 품목별 소진일과 권장 재구매일을 계산한다. 확인된 사용량 없이 같은 수량의 구매일만 3회 이상 있으면 구매 간격 예상일을 표시한다.
 
-## Streamlit에서 보기
+### Streamlit에서 보기
 
 저장소 루트에서 실행한다. Python 3.12에서 검증했다.
 
@@ -13,7 +114,7 @@ python -m streamlit run app.py
 
 첫 화면에서 달걀·간장·설탕 가상 사례 10건을 볼 수 있다. 사이드바에서 사례를 고르거나 같은 형식의 사용 이력 CSV를 올린다. 구매 직전 잔량을 고치면 날짜가 바뀌며, 전체 결과 CSV에는 현재 입력 파일에 적용한 수정 사항이 반영된다.
 
-## CSV 실행과 검증
+### CSV 실행과 검증
 
 예측과 채점은 Python 3.10 이상의 표준 라이브러리로 실행할 수 있다.
 
