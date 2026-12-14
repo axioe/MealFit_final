@@ -126,9 +126,32 @@ python -m streamlit run app.py
 
 ```sh
 python -m repurchase.cli --input fixtures/mealfit_synthetic_usage_history_v1.csv --output actual_repurchase.csv
-python verify_repurchase.py fixtures/mealfit_expected_repurchase_v1.csv actual_repurchase.csv
+python verify_repurchase.py fixtures/mealfit_expected_repurchase_v2.csv actual_repurchase.csv
 ```
 
 첫 명령은 사례별 예측 한 행을 생성한다. 두 번째 명령은 10개 사례의 PASS/FAIL을 각각 출력한다. 모두 일치하면 마지막 줄은 `PASS: 10/10 cases passed`다. 검증기 종료 코드 1은 사례 또는 값 불일치, 2는 파일·형식 오류다.
 
 입력 파일은 UTF-8 CSV로 저장한다. 한 `case_id` 안에서 사용자·표준 품목·단위를 동일하게 유지하고 마지막 행을 `PREDICT`로 쓴다. 이전 행에는 기준일보다 앞선 `OBSERVED_DAY`, `COMPLETE_CYCLE`, `PURCHASE_ONLY`가 올 수 있다. 빈 수량은 미상이고 0은 확인된 값이다. 10개 사례는 계산 규칙을 검사하는 가상 데이터다. [재구매 모델 SDD](https://docs.google.com/document/d/1FSCfoAio7yG6cKYnJ0-Q4tWVcKri19tnf1KBLLFQ0x8/edit)
+
+### 권장 재구매일과 안전 여유
+
+권장 재구매일 = `예상 소진일 - 미리 장볼 일수 - 안전 여유`이고, 안전 여유는 `내림(소진까지 일수 × 0.4)`일이다. 비교·튜닝 실험(아래)에서 여유 없이 `예상 소진일 - 미리 장볼 일수`로 권장하면 권장일을 따라도 약 3건 중 1건이 그 전에 떨어졌고, 40%를 두면 품목별 5~8%로 줄었다. 예상 소진일은 바뀌지 않는다. 기대값은 `mealfit_expected_repurchase_v2.csv`다.
+
+`--safety-ratio`로 비율을 바꾼다. `0`이면 여유 없이 계산하며 이전 기대값 `mealfit_expected_repurchase_v1.csv`와 일치한다. 화면에서는 사이드바 '안전 여유 (예상 기간 대비 %)'(기본 40)로 같은 값을 바꾼다.
+
+```sh
+python -m repurchase.cli --input fixtures/mealfit_synthetic_usage_history_v1.csv --output actual_repurchase_no_buffer.csv --safety-ratio 0
+python verify_repurchase.py fixtures/mealfit_expected_repurchase_v1.csv actual_repurchase_no_buffer.csv
+```
+
+### 모델 비교·튜닝 실험
+
+실제 소진일을 아는 가상 가구를 시뮬레이션해, 구매일마다 그 이전 기록만으로 예측하고 실제 소진일과 비교한다(백테스트). 개발용 가구로 튜닝·선택하고 따로 만든 평가용 가구로 최종 성능을 잰다. 후보는 현재 규칙(전체 기록 평균), 최근 K일·달력 N일 평균, 지수 가중 평균, Croston-SBA, 중앙값, 구매 간격, 구매 시 잔량 차분, 품목별 보정계수, Gradient Boosting이다. 근거 우선순위, 구매 간격 규칙, 권장일 안전 여유도 같은 방식으로 튜닝한다.
+
+```sh
+python -m pip install -r experiments/repurchase/requirements.txt
+python -m experiments.repurchase.run            # 약 2분, 결과는 experiments/repurchase/reports/
+python -m experiments.repurchase.run --quick    # 가구 수를 줄인 빠른 확인
+```
+
+`reports/`에 실험별 CSV, 그림 4개, `summary.md`, 선택값과 실행 환경(`decision.json`)이 생긴다. 저장소에는 올리지 않으며 결과 해석은 Drive의 재구매 모델 비교·튜닝 실험 보고서에 있다. `tests/test_repurchase_experiment_parity.py`는 실험이 채점한 계산이 `repurchase.model.predict`와 같은지 확인한다.
