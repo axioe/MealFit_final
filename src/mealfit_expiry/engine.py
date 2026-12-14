@@ -129,6 +129,26 @@ def predict_item(
     )[0]
 
 
+@dataclass(frozen=True)
+class RulePreview:
+    """화면에서 조건 확인을 받기 전에 보여줄 규칙 요약. 판정에는 쓰지 않는다."""
+
+    state_label: str
+    range_text: str
+    conditions: tuple[str, ...]
+
+
+def describe_rule(ruleset: Ruleset, ingredient_id: int | None, storage_location: str) -> RulePreview | None:
+    """(재료, 보관 장소)의 규칙 조건 문구. 규칙이 없거나 안내 전용이면 None."""
+    ingredient = ruleset.table.ingredients.get(ingredient_id) if ingredient_id is not None else None
+    if ingredient is None or storage_location not in _LOCATION_CONDITION:
+        return None
+    rule = ingredient.rule_for(storage_location)
+    if rule is None:
+        return None
+    return RulePreview(rule.state_label, _range_text(rule), _rule_conditions(rule))
+
+
 def without_overrides(receipt: ReceiptInput) -> ReceiptInput:
     """자동 판정(채점 대상)을 얻기 위해 사용자 수정 표준명을 지운 입력."""
     return replace(receipt, items=tuple(replace(i, override_ingredient_id=None) for i in receipt.items))
