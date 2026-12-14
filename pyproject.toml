@@ -12,6 +12,8 @@ dependencies = []
 [project.optional-dependencies]
 app = ["streamlit>=1.40"]
 dev = ["pytest>=8", "streamlit>=1.40"]
+# 영수증 사진 OCR (기존 MEALFIT_DL_LLM과 같은 버전). 모델은 `python -m mealfit_expiry ocr-setup`으로 받는다.
+ocr = ["paddleocr==3.3.2", "paddlepaddle==3.2.2", "pillow>=10"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

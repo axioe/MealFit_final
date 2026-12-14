@@ -34,6 +34,7 @@ from mealfit_expiry import (  # noqa: E402
 )
 from mealfit_expiry.engine import describe_rule  # noqa: E402
 from mealfit_expiry.models import LABEL_KIND_KO  # noqa: E402
+from mealfit_expiry.ocr import OcrUnavailable, ReceiptImageError, form_values, load_image, read_receipt  # noqa: E402
 
 LOCATIONS = {"모름": "UNKNOWN", "냉장": "FRIDGE", "냉동": "FREEZER", "실온": "PANTRY"}
 CONDITION = {"미확인": None, "해당함": True, "해당 안 함": False}
@@ -61,6 +62,31 @@ def get_ruleset() -> Ruleset:
 @st.cache_resource
 def get_matcher(_ruleset: Ruleset) -> ExactAliasMatcher:
     return ExactAliasMatcher(_ruleset.table, _ruleset.aliases)
+
+
+@st.cache_resource(show_spinner="OCR 모델을 불러오는 중…")
+def get_ocr_engine():
+    """PaddleOCR 엔진. 설치·모델이 없으면 화면에 안내만 하고 텍스트 입력은 그대로 쓴다."""
+    from mealfit_expiry.ocr import PaddleOcrEngine
+
+    return PaddleOcrEngine()
+
+
+def read_photo() -> None:
+    """'사진에서 읽기' 버튼 콜백: 읽은 품목 줄과 구매일을 입력란에 채운다(위젯이 그려지기 전에 실행됨)."""
+    photo = st.session_state.get("receipt_photo")
+    if photo is None:
+        st.session_state["ocr_notes"] = ("warning", ["사진을 먼저 올려 주세요."])
+        return
+    try:
+        result = read_receipt(load_image(photo.getvalue()), get_ocr_engine())
+    except (OcrUnavailable, ReceiptImageError) as error:
+        st.session_state["ocr_notes"] = ("error", [str(error)])
+        return
+    values = form_values(result)
+    st.session_state["receipt_text"] = values["receipt_text"]
+    st.session_state["purchase_date"] = values["purchase_date"]
+    st.session_state["ocr_notes"] = ("info", values["notes"])
 
 
 def override_options(ruleset: Ruleset) -> dict[str, int | None]:
@@ -221,6 +247,14 @@ def main() -> None:
     st.caption(f"기준표 `{ruleset.reference_version}` · 별칭 `{ruleset.alias_version}` · 기준일(오늘) {as_of}")
 
     st.subheader("① 영수증 입력")
+    with st.expander("사진에서 읽기 (OCR)", expanded=False):
+        st.caption("영수증 사진(JPEG·PNG)에서 품목 줄과 구매일을 읽어 아래 입력란에 채웁니다. "
+                   "사진은 저장하지 않습니다. 읽은 내용은 원본과 비교해 고친 뒤 예측하세요.")
+        st.file_uploader("영수증 사진", type=["jpg", "jpeg", "png"], key="receipt_photo")
+        st.button("사진에서 읽기", key="read_photo", on_click=read_photo)
+    if notes := st.session_state.get("ocr_notes"):
+        level, messages = notes
+        getattr(st, level)("\n\n".join(messages))
     left, right = st.columns([3, 1])
     text = left.text_area("영수증 품목 (한 줄에 한 품목)", key="receipt_text", height=160, placeholder=EXAMPLE)
     purchase = right.date_input("공통 구매일", value=None, key="purchase_date", help="영수증에 없으면 비워 두세요(미확인).")

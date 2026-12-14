@@ -4,6 +4,8 @@
     python -m mealfit_expiry predict --text "유정란 10구" --purchase-date 2026-12-01
     python -m mealfit_expiry coverage
     python -m mealfit_expiry acceptance      # PRD 인수 사례 7건 재현
+    python -m mealfit_expiry ocr-setup       # OCR 모델 받기 (최초 1회, pip install -e ".[ocr]" 필요)
+    python -m mealfit_expiry ocr receipt.jpg # 영수증 사진 → 품목 줄
 """
 from __future__ import annotations
 
@@ -33,12 +35,22 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("coverage", help="59종 처리 현황")
     sub.add_parser("acceptance", help="PRD 인수 사례 7건 재현 (실패 시 종료 코드 1)")
+    sub.add_parser("ocr-setup", help="OCR 모델 2개를 받아 둔다 (최초 1회)")
+    ocr = sub.add_parser("ocr", help="영수증 사진에서 품목 줄과 구매일 후보를 읽는다")
+    ocr.add_argument("image", type=Path)
 
     args = parser.parse_args(argv)
     if args.command == "coverage":
         return _coverage()
     if args.command == "acceptance":
         return _acceptance()
+    if args.command == "ocr-setup":
+        from mealfit_expiry.ocr import setup_models
+
+        print(f"OCR 모델: {setup_models()}")
+        return 0
+    if args.command == "ocr":
+        return _ocr(args.image)
 
     ruleset = load_ruleset(args.rules, args.aliases, expected_sha256=args.rules_sha256)
     if args.input:
@@ -94,6 +106,17 @@ def _acceptance() -> int:
     passed = sum(r.passed for r in results)
     print(f"{passed}/{len(results)} 통과")
     return 0 if passed == len(results) else 1
+
+
+def _ocr(path: Path) -> int:
+    from mealfit_expiry.ocr import PaddleOcrEngine, load_image, read_receipt
+
+    sys.stdout.reconfigure(encoding="utf-8")
+    result = read_receipt(load_image(path.read_bytes()), PaddleOcrEngine())
+    print(f"# 구매일 후보: {result.purchase_date or '없음'} · 행 {result.rows}개 중 품목 {len(result.items)}개")
+    for line in result.items:
+        print(f"{line.text}{'    # 신뢰도 낮음 %.2f' % line.confidence if line.low_confidence else ''}")
+    return 0
 
 
 if __name__ == "__main__":
