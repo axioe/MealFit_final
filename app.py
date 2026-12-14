@@ -1,4 +1,5 @@
 from dataclasses import replace
+from fractions import Fraction
 from hashlib import sha256
 from io import StringIO
 from pathlib import Path
@@ -6,7 +7,7 @@ from pathlib import Path
 import streamlit as st
 
 from repurchase.csv_io import decimal_rate, parse_quantity, read_cases, write_results
-from repurchase.model import predict
+from repurchase.model import TUNED_SAFETY_RATIO, predict
 from repurchase.types import InputError
 
 
@@ -32,6 +33,13 @@ def render_repurchase() -> None:
         "예측할 사례", list(by_id),
         format_func=lambda key: f"{by_id[key].request.ingredient} · {key}",
     )
+    tuned_percent = int(TUNED_SAFETY_RATIO * 100)
+    safety_percent = st.sidebar.number_input(
+        "안전 여유 (예상 기간 대비 %)", min_value=0, max_value=90, value=0, step=5,
+        help=f"0이면 PRD 정의(소진일 - 미리 장볼 일수)를 따릅니다. 비교·튜닝 실험에서는 {tuned_percent}%일 때 "
+             "권장일을 따랐을 때의 품절률이 품목별 10% 이하였습니다.",
+    )
+    safety_ratio = Fraction(int(safety_percent), 100)
     source_key = sha256(raw).hexdigest()
     if st.session_state.get("repurchase_source") != source_key:
         st.session_state.repurchase_source = source_key
@@ -57,7 +65,7 @@ def render_repurchase() -> None:
         item = case.request
         if item.case_id in overrides:
             item = replace(item, stock_before_qty=overrides[item.case_id])
-        results.append(predict(case.history, item))
+        results.append(predict(case.history, item, safety_ratio))
     selected = next(row for row in results if row.case_id == case_id)
     columns = st.columns(3)
     for column, label, day in zip(
@@ -70,6 +78,8 @@ def render_repurchase() -> None:
     rate = selected.daily_usage_qty
     speed = f"{decimal_rate(rate):.6g} {request.unit}/일" if rate is not None else "미상"
     st.write(f"{BASIS_LABELS[selected.basis]}  ·  구매 직후 재고 {stock}  ·  하루 사용량 {speed}")
+    if selected.safety_days:
+        st.caption(f"권장 재구매일에 안전 여유 {selected.safety_days}일을 더 반영했습니다(예상 기간의 {safety_percent}%, 내림).")
     if selected.observed_days:
         st.caption(f"{selected.observed_days}일 동안 총 {selected.observed_usage_qty} {request.unit} 사용")
     elif selected.basis == "PURCHASE_INTERVAL":

@@ -18,3 +18,4 @@ dist/
 *.docx
 *.pdf
 *.pptx
+/experiments/repurchase/reports/

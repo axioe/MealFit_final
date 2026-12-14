@@ -73,3 +73,4 @@ class Prediction(Evidence):
     stock_qty: Decimal | None = None
     depletion_date: date | None = None
     recommended_buy_date: date | None = None
+    safety_days: int = 0  # 권장일에 반영한 안전 여유일(화면 표시용, CSV 출력 열 아님)

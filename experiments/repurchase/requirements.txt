@@ -1,0 +1,5 @@
+# 재구매 모델 비교·튜닝 실험 전용(운영 모델은 표준 라이브러리만 사용)
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+matplotlib>=3.8

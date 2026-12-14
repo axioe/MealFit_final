@@ -79,3 +79,43 @@ class RepurchaseTests(unittest.TestCase):
             with redirect_stderr(io.StringIO()):
                 self.assertEqual(main(["--input", str(source), "--output", str(output)]), 2)
             self.assertEqual(output.read_bytes(), b"previous")
+
+
+class SafetyRatioTests(unittest.TestCase):
+    """실험 E8에서 고른 안전 여유(예상 기간 비례)는 켤 때만 권장일을 앞당긴다."""
+
+    def test_buffer_is_floor_of_ratio_times_days(self):
+        anchor = date(2026, 12, 14)
+        ratio = Fraction(2, 5)
+        # 5일분 → 여유 2일, 40일분 → 16일, 2일분 → 내림 0일(권장일은 하루 전 그대로)
+        self.assertEqual(dates_for_stock(anchor, Decimal(10), Fraction(2), 1, ratio),
+                         (date(2026, 12, 19), date(2026, 12, 16)))
+        self.assertEqual(dates_for_stock(anchor, Decimal(200), Fraction(5), 1, ratio),
+                         (date(2027, 1, 23), date(2027, 1, 6)))
+        self.assertEqual(dates_for_stock(anchor, Decimal(2), Fraction(1), 1, ratio),
+                         (date(2026, 12, 16), date(2026, 12, 15)))
+        self.assertEqual(dates_for_stock(anchor, Decimal(10), Fraction(2), 1),
+                         (date(2026, 12, 19), date(2026, 12, 18)))
+
+    def test_predict_reports_applied_buffer_and_rejects_bad_ratio(self):
+        request = ("PREDICT", "2026-12-14", dict(stock_before_qty=0, purchase_qty=10,
+                                                 reported_pack_days=5, lead_days=1))
+        case, = read_cases(case_csv(request))
+        self.assertEqual(predict(case.history, case.request, Fraction(2, 5)).safety_days, 2)
+        self.assertEqual(predict(case.history, case.request).safety_days, 0)
+        with self.assertRaises(ValueError):
+            predict(case.history, case.request, Fraction(1))
+
+    def test_cli_tuned_ratio_matches_safety_fixture(self):
+        root = Path(__file__).resolve().parents[1] / "fixtures"
+        with TemporaryDirectory() as folder:
+            output = Path(folder) / "result.csv"
+            self.assertEqual(main(["--input", str(root / "mealfit_synthetic_usage_history_v1.csv"),
+                                   "--output", str(output), "--safety-ratio", "tuned"]), 0)
+            with output.open(encoding="utf-8") as stream:
+                actual = {row["case_id"]: row["recommended_buy_date"] for row in csv.DictReader(stream)}
+        with (root / "mealfit_expected_repurchase_v1_safety40.csv").open(encoding="utf-8-sig") as stream:
+            expected = {row["case_id"]: row["expected_recommended_buy_date"] for row in csv.DictReader(stream)}
+        self.assertEqual(actual, expected)
+        with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            main(["--input", "x.csv", "--output", "y.csv", "--safety-ratio", "1"])

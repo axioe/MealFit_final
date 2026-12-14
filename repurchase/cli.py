@@ -1,18 +1,35 @@
 import argparse
 import os
 import sys
+from fractions import Fraction
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from .csv_io import read_cases, write_results
-from .model import predict
+from .model import TUNED_SAFETY_RATIO, predict
 from .types import InputError
+
+
+def safety_ratio(raw: str) -> Fraction:
+    """'0.4', '2/5', 'tuned'(실험으로 고른 값)을 받는다."""
+    try:
+        value = TUNED_SAFETY_RATIO if raw == "tuned" else Fraction(raw)
+    except (ValueError, ZeroDivisionError):
+        raise argparse.ArgumentTypeError("0 이상 1 미만의 숫자나 tuned를 입력하세요.") from None
+    if not 0 <= value < 1:
+        raise argparse.ArgumentTypeError("0 이상 1 미만의 숫자나 tuned를 입력하세요.")
+    return value
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="식재료 사용 이력으로 재구매 날짜를 예측합니다.")
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--safety-ratio", type=safety_ratio, default=Fraction(0), metavar="비율",
+        help="권장 재구매일을 소진까지 일수 × 비율(내림)만큼 더 앞당긴다. 기본 0(PRD 정의). "
+             f"tuned는 실험으로 고른 {float(TUNED_SAFETY_RATIO):g}.",
+    )
     args = parser.parse_args(argv)
     temporary = None
     try:
@@ -20,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
             raise InputError("입력 파일과 출력 파일 경로를 다르게 지정하세요.")
         with args.input.open(encoding="utf-8-sig", newline="") as stream:
             cases = read_cases(stream)
-        results = [predict(case.history, case.request) for case in cases]
+        results = [predict(case.history, case.request, args.safety_ratio) for case in cases]
         with NamedTemporaryFile(mode="w", encoding="utf-8", newline="", delete=False,
                                 dir=args.output.parent) as stream:
             temporary = Path(stream.name)
