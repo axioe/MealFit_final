@@ -12,7 +12,9 @@ def _table(df: pd.DataFrame, pct: tuple[str, ...] = (), digits: int = 1) -> str:
         if isinstance(v, float):
             if pd.isna(v):
                 return "—"
-            return f"{v * 100:.{digits}f}%" if col in pct else f"{v:.{digits}f}"
+            if col in pct:
+                return f"{v * 100:.{digits}f}%"
+            return f"{v:g}" if abs(v - round(v, 2)) < 1e-9 else f"{v:.{digits}f}"
         return str(v)
     head = "| " + " | ".join(df.columns) + " |\n|" + "---|" * len(df.columns) + "\n"
     return head + "".join("| " + " | ".join(cell(c, v) for c, v in zip(df.columns, row)) + " |\n"
