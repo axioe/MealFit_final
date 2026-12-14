@@ -70,6 +70,17 @@ python eval/ocr_eval.py                    # 합성 영수증 이미지로 OCR �
 
 읽기 전에 문서 방향 분류기(`PP-LCNet_x1_0_doc_ori`, 6.6MB)가 돌아간 사진을 바로 세웁니다. 이전 버전에서 `ocr-setup`을 했다면 한 번 더 실행해 이 모델을 받아야 합니다. 기본 인식 모델은 `korean_PP-OCRv5_mobile_rec`입니다(흐린 사진에서 v3보다 정확, 약 2배 느림). `--rec-model korean_PP-OCRv3_mobile_rec` 또는 환경 변수 `MEALFIT_OCR_REC_MODEL`로 v3를 고를 수 있습니다. 두 모델을 다 받아 두면 `python eval/ocr_eval.py`가 항목별 비교 리포트(`eval/reports/…-compare.md`)까지 만듭니다. 리포트는 실행할 때 생성되며 저장소에는 올리지 않습니다.
 
+#### 실제 영수증 사진 평가
+
+```powershell
+python eval/ocr_photo_eval.py --photos 사진폴더 --answers 정답.csv
+```
+
+- 사진 파일 이름(확장자 제외)이 정답 CSV의 `영수증ID`와 같아야 합니다(JPEG·PNG). 하위 폴더 이름(예: `밝음/`, `구겨짐/`)은 촬영 조건 묶음으로 쓰여 폴더별 결과표가 따로 생깁니다.
+- 정답 CSV는 `eval/templates/real_receipts_template.csv` 형식이고, 사진을 보고 사람이 씁니다.
+- 사진이 없는 영수증ID가 있으면 멈추고 목록을 알려 줍니다(`--skip-missing`으로 빼고 진행). 읽지 못한 사진은 품목을 하나도 못 읽은 것으로 채점하고 따로 표시합니다.
+- 결과는 `eval/reports/<날짜>-ocr-photo.md`·`.json`에 생기며, 합성 이미지 평가와 같은 채점 함수를 씁니다. 표본이 작으면 95% 구간을 함께 보세요.
+
 화면의 '사진에서 읽기'는 읽은 품목 줄과 구매일을 입력란에 채웁니다. 사용자가 확인·수정한 뒤 예측하며, 판정은 텍스트 입력과 같은 규칙 모델이 합니다. 자세한 내용은 Drive의 OCR 문서에 있습니다.
 
 ### 평가·비교

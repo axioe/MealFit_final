@@ -95,62 +95,74 @@ def _predict(receipt: ReceiptInput, ruleset) -> list[Prediction]:
             for r in results]
 
 
+def new_stats() -> dict:
+    return dict(receipts=0, gold_lines=0, paired=0, extra_lines=0, cer_sum=0.0, name_exact=0,
+                date_total=0, date_ok=0, items=0, text_final=0, ocr_final=0, ocr_date_violation=0, ocr_wrong_date=0,
+                ocr_misidentified=0, seconds=0.0, failures=[])
+
+
+def score_receipt(stats: dict, items, receipt: ReceiptInput, result, ruleset) -> None:
+    """영수증 한 장의 OCR 결과(result)를 정답(items)과 비교해 stats에 더한다. 합성·실제 사진이 같이 쓴다."""
+    stats["receipts"] += 1
+    receipt_id = items[0].receipt_id
+    ocr_lines = [line.text for line in result.items]
+    pairs = pair_lines([r.raw_text for r in items], ocr_lines)
+    stats["gold_lines"] += len(items)
+    stats["extra_lines"] += len(ocr_lines) - len({p for p in pairs if p is not None})
+    if receipt.purchase_date:
+        stats["date_total"] += 1
+        stats["date_ok"] += result.purchase_date == receipt.purchase_date
+
+    # 끝단: OCR 줄로 원문을 바꾸고 나머지 입력은 그대로. 짝이 없으면 빈 줄(품목 누락).
+    ocr_items = []
+    for row, item, pair in zip(items, receipt.items, pairs):
+        text = ocr_lines[pair] if pair is not None else ""
+        if pair is not None:
+            stats["paired"] += 1
+            stats["cer_sum"] += cer(row.raw_text, text)
+            stats["name_exact"] += normalize_text(text) == normalize_text(row.raw_text)
+        ocr_items.append(ItemInput.from_dict({**row.input, "raw_text": text or "(인식 실패)"}))
+    ocr_receipt = ReceiptInput(items=tuple(ocr_items), purchase_date=receipt.purchase_date, as_of=receipt.as_of)
+    for row, text_pred, ocr_pred, pair in zip(items, _predict(receipt, ruleset), _predict(ocr_receipt, ruleset), pairs):
+        stats["items"] += 1
+        text_ok = judge(row, text_pred)["final_ok"]
+        ocr_verdict = judge(row, ocr_pred)
+        stats["text_final"] += text_ok
+        # OCR이 품목 줄을 놓치면 정답이 '재료 확인 필요'여도 맞은 것으로 치지 않는다.
+        ocr_verdict["final_ok"] = ocr_verdict["final_ok"] and pair is not None
+        stats["ocr_final"] += ocr_verdict["final_ok"]
+        stats["ocr_date_violation"] += ocr_verdict["date_violation"]
+        stats["ocr_wrong_date"] += ocr_verdict["wrong_date"]
+        # 가장 위험한 오류: OCR 오독이 정답과 다른 재료에 자동 연결됨
+        stats["ocr_misidentified"] += (ocr_pred.ingredient_id is not None
+                                       and ocr_pred.ingredient_id != row.gold["ingredient_id"])
+        if text_ok and not ocr_verdict["final_ok"]:
+            stats["failures"].append(dict(receipt_id=receipt_id, line_no=row.line_no, gold_text=row.raw_text,
+                                          ocr_text=ocr_lines[pair] if pair is not None else None,
+                                          ocr_status=ocr_pred.status))
+
+
+def finish_stats(stats: dict) -> dict:
+    stats["cer"] = stats.pop("cer_sum") / max(1, stats["paired"])
+    stats["paired_ci95"] = wilson(stats["paired"], stats["gold_lines"])
+    stats["ocr_final_ci95"] = wilson(stats["ocr_final"], stats["items"])
+    stats["seconds_per_receipt"] = stats.pop("seconds") / max(1, stats["receipts"])
+    return stats
+
+
 def evaluate_ocr(rows, engine: OcrEngine, variants, ruleset, seed: int = 42) -> dict:
     out: dict = {}
     for variant in variants:
-        stats = dict(receipts=0, gold_lines=0, paired=0, extra_lines=0, cer_sum=0.0, name_exact=0,
-                     date_total=0, date_ok=0, items=0, text_final=0, ocr_final=0, ocr_date_violation=0, ocr_wrong_date=0,
-                     ocr_misidentified=0,
-                     seconds=0.0, failures=[])
+        stats = new_stats()
         for items, receipt in group_receipts(rows):
-            stats["receipts"] += 1
             receipt_id = items[0].receipt_id
             image_bytes = render(receipt_lines(receipt_id, receipt.purchase_date, [r.raw_text for r in items], seed),
                                  variant, seed, receipt_id)
             started = time.perf_counter()
             result = read_receipt(load_image(image_bytes), engine)
             stats["seconds"] += time.perf_counter() - started
-            ocr_lines = [line.text for line in result.items]
-            pairs = pair_lines([r.raw_text for r in items], ocr_lines)
-            stats["gold_lines"] += len(items)
-            stats["extra_lines"] += len(ocr_lines) - len({p for p in pairs if p is not None})
-            if receipt.purchase_date:
-                stats["date_total"] += 1
-                stats["date_ok"] += result.purchase_date == receipt.purchase_date
-
-            # 끝단: OCR 줄로 원문을 바꾸고 나머지 입력은 그대로. 짝이 없으면 빈 줄(품목 누락).
-            ocr_items = []
-            for row, item, pair in zip(items, receipt.items, pairs):
-                text = ocr_lines[pair] if pair is not None else ""
-                if pair is not None:
-                    stats["paired"] += 1
-                    stats["cer_sum"] += cer(row.raw_text, text)
-                    stats["name_exact"] += normalize_text(text) == normalize_text(row.raw_text)
-                ocr_items.append(ItemInput.from_dict({**row.input, "raw_text": text or "(인식 실패)"}))
-            ocr_receipt = ReceiptInput(items=tuple(ocr_items), purchase_date=receipt.purchase_date, as_of=receipt.as_of)
-            for row, text_pred, ocr_pred, pair in zip(items, _predict(receipt, ruleset), _predict(ocr_receipt, ruleset),
-                                                      pairs):
-                stats["items"] += 1
-                text_ok = judge(row, text_pred)["final_ok"]
-                ocr_verdict = judge(row, ocr_pred)
-                stats["text_final"] += text_ok
-                # OCR이 품목 줄을 놓치면 정답이 '재료 확인 필요'여도 맞은 것으로 치지 않는다.
-                ocr_verdict["final_ok"] = ocr_verdict["final_ok"] and pair is not None
-                stats["ocr_final"] += ocr_verdict["final_ok"]
-                stats["ocr_date_violation"] += ocr_verdict["date_violation"]
-                stats["ocr_wrong_date"] += ocr_verdict["wrong_date"]
-                # 가장 위험한 오류: OCR 오독이 정답과 다른 재료에 자동 연결됨
-                stats["ocr_misidentified"] += (ocr_pred.ingredient_id is not None
-                                               and ocr_pred.ingredient_id != row.gold["ingredient_id"])
-                if text_ok and not ocr_verdict["final_ok"]:
-                    stats["failures"].append(dict(receipt_id=receipt_id, line_no=row.line_no, gold_text=row.raw_text,
-                                                  ocr_text=ocr_lines[pair] if pair is not None else None,
-                                                  ocr_status=ocr_pred.status))
-        stats["cer"] = stats.pop("cer_sum") / max(1, stats["paired"])
-        stats["paired_ci95"] = wilson(stats["paired"], stats["gold_lines"])
-        stats["ocr_final_ci95"] = wilson(stats["ocr_final"], stats["items"])
-        stats["seconds_per_receipt"] = stats.pop("seconds") / max(1, stats["receipts"])
-        out[variant] = stats
+            score_receipt(stats, items, receipt, result, ruleset)
+        out[variant] = finish_stats(stats)
     return out
 
 
