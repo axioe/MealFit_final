@@ -218,7 +218,8 @@ def main(argv: list[str] | None = None, engine: OcrEngine | None = None) -> int:
         engine = PaddleOcrEngine(rec_name=args.rec_model)
     report = evaluate_ocr(rows, engine, args.variants, ruleset, args.seed)
     meta = dict(date=date.today().isoformat(), commit=_git("rev-parse", "--short", "HEAD"),
-                dirty=bool(_git("status", "--porcelain", "--", "src", "eval")), engine=engine.name,
+                dirty=bool(_git("status", "--porcelain", "--", "src", "eval/data", "eval/ocr_eval.py",
+                                "eval/ocr_receipts.py", "eval/evaluate.py")), engine=engine.name,
                 split=args.split, receipts=len({r.receipt_id for r in rows}), seed=args.seed,
                 reference_version=ruleset.reference_version, alias_version=ruleset.alias_version)
     name = args.name or f"{meta['date']}-ocr-{args.split}"
