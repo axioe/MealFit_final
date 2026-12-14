@@ -3,6 +3,7 @@
     python -m mealfit_expiry predict --input receipt.json [--output out.json]
     python -m mealfit_expiry predict --text "유정란 10구" --purchase-date 2026-12-01
     python -m mealfit_expiry coverage
+    python -m mealfit_expiry acceptance      # PRD 인수 사례 7건 재현
 """
 from __future__ import annotations
 
@@ -31,10 +32,13 @@ def main(argv: list[str] | None = None) -> int:
     predict.add_argument("--aliases", type=Path)
 
     sub.add_parser("coverage", help="59종 처리 현황")
+    sub.add_parser("acceptance", help="PRD 인수 사례 7건 재현 (실패 시 종료 코드 1)")
 
     args = parser.parse_args(argv)
     if args.command == "coverage":
         return _coverage()
+    if args.command == "acceptance":
+        return _acceptance()
 
     ruleset = load_ruleset(args.rules, args.aliases, expected_sha256=args.rules_sha256)
     if args.input:
@@ -72,6 +76,24 @@ def _coverage() -> int:
             detail = f"안내: {ingredient.guidance.type}"
         print(f"{ingredient.ingredient_id:>2} {ingredient.name}: {detail}")
     return 0
+
+
+def _acceptance() -> int:
+    from mealfit_expiry.acceptance import run_acceptance
+
+    ruleset = load_ruleset()
+    sys.stdout.reconfigure(encoding="utf-8")
+    print(f"PRD 인수 사례 — {ruleset.reference_version} / {ruleset.alias_version}")
+    results = run_acceptance(ruleset)
+    for r in results:
+        print(f"[{'통과' if r.passed else '실패'}] {r.case.case_id} {r.case.title}")
+        print(f"       기대: {r.case.expected}")
+        print(f"       결과: {r.actual}")
+        for failed in r.failed_checks:
+            print(f"       ✗ {failed}")
+    passed = sum(r.passed for r in results)
+    print(f"{passed}/{len(results)} 통과")
+    return 0 if passed == len(results) else 1
 
 
 if __name__ == "__main__":
