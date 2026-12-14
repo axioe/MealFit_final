@@ -73,6 +73,8 @@ python -m mealfit_expiry ocr receipt.jpg   # 사진 → 품목 줄 + 구매일 �
 python eval/ocr_eval.py                    # 합성 영수증 이미지로 OCR 평가
 ```
 
+인식 모델은 기본 `korean_PP-OCRv3_mobile_rec`이고, `--rec-model korean_PP-OCRv5_mobile_rec` 또는 환경 변수 `MEALFIT_OCR_REC_MODEL`로 v5를 고를 수 있습니다(흐린 사진에서 더 정확, 약 2배 느림).
+
 화면의 '사진에서 읽기'는 읽은 품목 줄과 구매일을 입력란에 채웁니다. 사용자가 확인·수정한 뒤 예측하며, 판정은 텍스트 입력과 같은 규칙 모델이 합니다. 자세한 내용은 [docs/OCR.md](docs/OCR.md)에 있습니다.
 
 ### 평가·비교

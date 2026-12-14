@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-14",
-    "commit": "e96d2b6",
+    "commit": "d4268da",
     "dirty": false,
     "engine": "paddleocr:PP-OCRv3_mobile_det+korean_PP-OCRv3_mobile_rec",
     "split": "test",
@@ -57,7 +57,7 @@
         0.7428,
         0.9319
       ],
-      "seconds_per_receipt": 1.179381220007781
+      "seconds_per_receipt": 1.208024869998917
     },
     "photo": {
       "receipts": 10,
@@ -161,7 +161,7 @@
         0.57,
         0.8129
       ],
-      "seconds_per_receipt": 1.2915451500099153
+      "seconds_per_receipt": 1.3200642099953257
     }
   }
 }
