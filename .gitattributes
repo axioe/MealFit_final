@@ -1,3 +1,5 @@
 * text=auto
 # 기준표·별칭 데이터는 SHA-256으로 고정하므로 줄바꿈 변환을 막는다.
 src/mealfit_expiry/data/** -text
+# 비교용 기존 코드는 원본 바이트 그대로 보존한다 (eval/baselines/legacy/PROVENANCE.md).
+eval/baselines/legacy/** -text

@@ -1,0 +1,231 @@
+{
+  "aliasVersion": "aliases-v1-draft",
+  "referenceVersion": "storage-rules-20261202-v2",
+  "status": "DRAFT — 모든 별칭은 기획자 승인 전 임시(provisional) 항목이다. 승인되면 aliasVersion을 aliases-v1로 올린다 (SDD 11장 Q1·Q2).",
+  "aliases": [
+    {
+      "alias": "계란",
+      "ingredientId": 13,
+      "ingredientName": "달걀",
+      "status": "provisional",
+      "basis": "달걀의 다른 표준어. 기존 label_ingredient_service 별칭"
+    },
+    {
+      "alias": "유정란",
+      "ingredientId": 13,
+      "ingredientName": "달걀",
+      "status": "provisional",
+      "basis": "PRD 인수 사례 1. 껍질째 판매되는 달걀의 판매명"
+    },
+    {
+      "alias": "무항생제 유정란",
+      "ingredientId": 13,
+      "ingredientName": "달걀",
+      "status": "provisional",
+      "basis": "인증 표기가 붙은 유정란"
+    },
+    {
+      "alias": "왕란",
+      "ingredientId": 13,
+      "ingredientName": "달걀",
+      "status": "provisional",
+      "basis": "달걀 크기 등급 판매명"
+    },
+    {
+      "alias": "특란",
+      "ingredientId": 13,
+      "ingredientName": "달걀",
+      "status": "provisional",
+      "basis": "달걀 크기 등급 판매명"
+    },
+    {
+      "alias": "대란",
+      "ingredientId": 13,
+      "ingredientName": "달걀",
+      "status": "provisional",
+      "basis": "달걀 크기 등급 판매명"
+    },
+    {
+      "alias": "통감자",
+      "ingredientId": 4,
+      "ingredientName": "감자",
+      "status": "provisional",
+      "basis": "PRD 인수 사례 7. 기준표 규칙 stateLabel도 '통감자' (SDD Q1)"
+    },
+    {
+      "alias": "참치캔",
+      "ingredientId": 17,
+      "ingredientName": "참치 통조림",
+      "status": "provisional",
+      "basis": "기존 label_ingredient_service 별칭"
+    },
+    {
+      "alias": "참치 캔",
+      "ingredientId": 17,
+      "ingredientName": "참치 통조림",
+      "status": "provisional",
+      "basis": "참치캔 띄어쓰기 변형"
+    },
+    {
+      "alias": "메밀국수",
+      "ingredientId": 8,
+      "ingredientName": "메밀면",
+      "status": "provisional",
+      "basis": "기존 label_ingredient_service 별칭"
+    },
+    {
+      "alias": "소바",
+      "ingredientId": 8,
+      "ingredientName": "메밀면",
+      "status": "provisional",
+      "basis": "기존 label_ingredient_service 별칭"
+    },
+    {
+      "alias": "올리브오일",
+      "ingredientId": 55,
+      "ingredientName": "올리브유",
+      "status": "provisional",
+      "basis": "기존 label_ingredient_service 별칭"
+    },
+    {
+      "alias": "레몬주스",
+      "ingredientId": 45,
+      "ingredientName": "레몬즙",
+      "status": "provisional",
+      "basis": "기존 label_ingredient_service 별칭"
+    },
+    {
+      "alias": "그릭요구르트",
+      "ingredientId": 23,
+      "ingredientName": "그릭요거트",
+      "status": "provisional",
+      "basis": "요거트/요구르트 표기 차이"
+    },
+    {
+      "alias": "양송이",
+      "ingredientId": 28,
+      "ingredientName": "양송이버섯",
+      "status": "provisional",
+      "basis": "기존 label_ingredient_service 별칭"
+    },
+    {
+      "alias": "느타리",
+      "ingredientId": 36,
+      "ingredientName": "느타리버섯",
+      "status": "provisional",
+      "basis": "기존 label_ingredient_service 별칭"
+    },
+    {
+      "alias": "조미김가루",
+      "ingredientId": 50,
+      "ingredientName": "김가루",
+      "status": "provisional",
+      "basis": "기존 label_ingredient_service 별칭. 김가루는 안내 전용이라 날짜 산출 없음"
+    },
+    {
+      "alias": "흰우유",
+      "ingredientId": 44,
+      "ingredientName": "우유",
+      "status": "provisional",
+      "basis": "우유 종류 표기. 딸기·초코·바나나우유 등 가공유는 포함하지 않음"
+    },
+    {
+      "alias": "백색우유",
+      "ingredientId": 44,
+      "ingredientName": "우유",
+      "status": "provisional",
+      "basis": "흰우유의 다른 표기"
+    },
+    {
+      "alias": "생수",
+      "ingredientId": 57,
+      "ingredientName": "물",
+      "status": "provisional",
+      "basis": "밀봉 생수 판매명. 물은 안내 전용이라 날짜 산출 없음"
+    },
+    {
+      "alias": "천일염",
+      "ingredientId": 59,
+      "ingredientName": "소금",
+      "status": "provisional",
+      "basis": "소금 종류 표기. 소금은 안내 전용이라 날짜 산출 없음"
+    },
+    {
+      "alias": "후춧가루",
+      "ingredientId": 58,
+      "ingredientName": "후추",
+      "status": "provisional",
+      "basis": "분말 후추 판매명"
+    },
+    {
+      "alias": "진간장",
+      "ingredientId": 56,
+      "ingredientName": "간장",
+      "status": "provisional",
+      "basis": "시판 간장 종류 표기"
+    },
+    {
+      "alias": "양조간장",
+      "ingredientId": 56,
+      "ingredientName": "간장",
+      "status": "provisional",
+      "basis": "시판 간장 종류 표기"
+    },
+    {
+      "alias": "우둔살",
+      "ingredientId": 19,
+      "ingredientName": "소고기 우둔살",
+      "status": "provisional",
+      "basis": "소고기 우둔살 부위명 단독 표기. 기존 label 서비스 세부명"
+    },
+    {
+      "alias": "소 우둔살",
+      "ingredientId": 19,
+      "ingredientName": "소고기 우둔살",
+      "status": "provisional",
+      "basis": "소고기 우둔살 축약 표기"
+    },
+    {
+      "alias": "돈안심",
+      "ingredientId": 18,
+      "ingredientName": "돼지 안심",
+      "status": "provisional",
+      "basis": "돼지 안심 영수증 축약 표기"
+    },
+    {
+      "alias": "부침두부",
+      "ingredientId": 12,
+      "ingredientName": "두부",
+      "status": "provisional",
+      "basis": "냉장 유통 두부 용도별 판매명"
+    },
+    {
+      "alias": "찌개두부",
+      "ingredientId": 12,
+      "ingredientName": "두부",
+      "status": "provisional",
+      "basis": "냉장 유통 두부 용도별 판매명"
+    },
+    {
+      "alias": "완숙토마토",
+      "ingredientId": 26,
+      "ingredientName": "토마토",
+      "status": "provisional",
+      "basis": "익은 통토마토 판매명. 방울토마토는 포함하지 않음"
+    },
+    {
+      "alias": "생연어",
+      "ingredientId": 16,
+      "ingredientName": "연어",
+      "status": "provisional",
+      "basis": "조리하지 않은 연어. 훈제연어는 포함하지 않음"
+    },
+    {
+      "alias": "생새우",
+      "ingredientId": 20,
+      "ingredientName": "새우",
+      "status": "provisional",
+      "basis": "조리하지 않은 새우. 냉동·자숙 새우는 포함하지 않음"
+    }
+  ]
+}

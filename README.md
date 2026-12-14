@@ -13,9 +13,9 @@
 | 단계 (SDD 12장) | 상태 |
 |---|---|
 | 1일 차 오전 — 골격, 기준표 반입·검증, 날짜 계산 | 완료 |
-| 1일 차 오후 — 정규화, 별칭 매칭, 판정 엔진, CLI | 예정 |
+| 1일 차 오후 — 정규화, 별칭 매칭, 판정 엔진, CLI, 인수 사례 7건 | 완료 (별칭은 기획 승인 전 draft) |
 | 2일 차 오전 — Streamlit 화면, 패리티 테스트 | 예정 |
-| 2일 차 오후 — 평가 스크립트, 성능표 | 예정 |
+| 2일 차 오후 — 평가 스크립트, 성능표 | 채점·비교 스크립트와 합성 평가 완료, 실제 영수증 평가 대기 |
 
 ## 로컬 실행
 
@@ -29,6 +29,34 @@ python -m pytest
 ```
 
 설치 없이 테스트만 돌릴 때는 `python -m pytest`만 실행해도 됩니다(`pyproject.toml`이 `src`를 경로에 추가).
+
+### 예측
+
+```powershell
+python -m mealfit_expiry predict --text "유정란 10구\n우유 1L" --purchase-date 2026-12-01
+python -m mealfit_expiry predict --input receipt.json --output result.json
+python -m mealfit_expiry coverage
+```
+
+```python
+from mealfit_expiry import ItemInput, ReceiptInput, predict_receipt
+
+results = predict_receipt(ReceiptInput(purchase_date="2026-12-01", items=[
+    ItemInput("유정란 10구", storage_location="FRIDGE", condition_confirmed=True, storage_started_on_purchase=True),
+]))
+results[0].date        # '2026-12-22'
+results[0].to_dict()   # 원문·자동/적용 표준명·상태·근거·기준표 버전
+```
+
+### 평가·비교
+
+```powershell
+python eval/evaluate.py
+```
+
+`eval/data/` 아래 JSONL을 모두 읽어 본 모델과 비교 시스템(부분 일치·유사도 식별 변형, 기존 코드 경로)을 채점하고 `eval/reports/`에 리포트를 씁니다. 결과 해석은 [docs/EVALUATION.md](docs/EVALUATION.md)에 있습니다.
+
+### 저수준 API
 
 ```python
 from datetime import date

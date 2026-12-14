@@ -152,6 +152,7 @@ MealFit_final/
 - 표준명 59개는 자동으로 별칭 집합에 포함된다(띄어쓰기 제거 변형 포함: `다진마늘` → 다진 마늘).
 - 초기 후보는 기존 `label_ingredient_service._EXTENDED_ALIASES` 중 **목적지가 59종 표준명인 것만** 추린다(예: 계란, 참치캔, 소바, 메밀국수, 올리브오일, 다진마늘, 간생강, 통밀식빵, 그릭 요거트, 양송이, 느타리). 59종 밖으로 가는 별칭(소고기, 귤 등)과 의미가 넓은 별칭(`참치` → 참치 통조림: 생참치와 구분 불가)은 **제외**한다.
 - 영수증용 신규 별칭(유정란 등)은 1일 차 오전 기획자가 전달하는 "대표 품목 표기"로 확정한다(→ 11장 미결 사항).
+- **구현 현황(1일 차 오후):** 기획자 목록을 받기 전이라 `aliasVersion=aliases-v1-draft`로 32개 별칭을 모두 `status: provisional`로 넣었다. 각 항목에 근거(`basis`)를 적었고, 승인되면 `aliases-v1`로 올린다. 로더는 별칭 충돌·다른 표준명 가림·정규화되지 않은 표기·기준표 버전 불일치를 거부한다.
 
 ### 4.3 입력 모델 (`models.py`)
 
@@ -239,7 +240,8 @@ class RuleApplication:
 2. 영수증 잡음 제거(줄 단위 정규식):
    - 앞쪽 품번/순번: `^\d{1,3}[.)]?\s+`, 13자리 바코드 `\b\d{8,14}\b`
    - 가격: `\d{1,3}(,\d{3})+\s*원?`, 끝자리 금액 열
-   - 수량·규격: `\d+(\.\d+)?\s*(구|개입|개|입|팩|봉|kg|g|ml|l|매|단|망|송이|알|줄|캔|병|ea|p)\b`, `[x×*]\s*\d+`, `\d+\s*/\s*\d+`
+   - 수량·규격: `\d+(\.\d+)?\s*(구|개입|개|입|팩|봉|kg|g|ml|l|매|단|망|송이|알|줄|캔|병|ea|p|통|포기|근|마리…)`, `[x×*]\s*\d+`, `\d+\s*/\s*\d+`, 묶음 단위 `/망`·`/팩` (`마리`는 dev 평가 실패 사례에서 추가)
+   - 괄호 안 달걀 크기 등급만 있는 경우 `(특란)`, `(왕란)` 제거
    - 원산지·인증 접두어: `국내산|국산|유기농|무농약|친환경|수입산` (기존 `_ORIGIN_PREFIX` 재사용), 이들만 담긴 괄호 `[국산]`, `(국내산)`
 3. **제거하지 않는 것**: `다진`, `간`, `훈제`, `냉동`, `조미`, `볶음`, `맛`, `우유`가 붙은 복합어 등 상태·가공 의미 단어. 괄호 안이라도 위 2의 목록이 아니면 보존.
 4. 결과가 빈 문자열이면 `normalized_text=""` → 식별 단계에서 `NEEDS_INGREDIENT`.
@@ -386,7 +388,7 @@ python -m mealfit_expiry coverage          # 59종 처리 현황(날짜 50 / 안
 | INVALID_INPUT | 없음 | `입력 수정 필요: <필드>` |
 
 ### 7.2 reason_code
-`LABEL_DATE_PROVIDED`, `LABEL_DATE_INVALID`, `INGREDIENT_UNMATCHED`, `INGREDIENT_AMBIGUOUS`, `OVERRIDE_INVALID`, `PRODUCT_LABEL` · `NO_FIXED_PERIOD` · `CONDITION_SPECIFIC` · `OPENING_DATE_REQUIRED`(기준표 guidance.type 그대로), `STORAGE_LOCATION_REQUIRED`, `NO_RULE_FOR_LOCATION`, `CONDITION_CONFIRMATION_REQUIRED`, `CONDITION_NOT_MET`, `PURCHASE_DATE_REQUIRED`, `PURCHASE_DATE_INVALID`, `ANCHOR_DATE_REQUIRED`, `ANCHOR_DATE_INVALID`, `ANCHOR_DATE_IN_FUTURE`, `ANCHOR_BEFORE_PURCHASE`, `RULE_APPLIED`, `INTERNAL_ERROR`
+`LABEL_DATE_PROVIDED`, `LABEL_DATE_INVALID`, `INGREDIENT_UNMATCHED`, `INGREDIENT_AMBIGUOUS`, `OVERRIDE_INVALID`, `PRODUCT_LABEL` · `NO_FIXED_PERIOD` · `CONDITION_SPECIFIC` · `OPENING_DATE_REQUIRED`(기준표 guidance.type 그대로), `STORAGE_LOCATION_REQUIRED`, `NO_RULE_FOR_LOCATION`, `CONDITION_CONFIRMATION_REQUIRED`, `CONDITION_NOT_MET`, `PURCHASE_DATE_REQUIRED`, `PURCHASE_DATE_INVALID`, `ANCHOR_DATE_REQUIRED`, `ANCHOR_DATE_INVALID`, `ANCHOR_DATE_IN_FUTURE`, `ANCHOR_BEFORE_PURCHASE`, `ANCHOR_CONFLICT`(구매 직후 보관인데 다른 보관 시작일), `PURCHASE_DATE_IN_FUTURE`, `RULE_APPLIED`, `INTERNAL_ERROR`, 입력값 형식 오류: `RAW_TEXT_INVALID`, `STORAGE_LOCATION_INVALID`, `LABEL_DATE_KIND_INVALID`, `CONDITION_CONFIRMED_INVALID`, `STORAGE_STARTED_ON_PURCHASE_INVALID`
 
 평가의 "안내 사유 일치"는 `reason_code`로 채점한다.
 
@@ -453,6 +455,20 @@ python -m mealfit_expiry coverage          # 59종 처리 현황(날짜 50 / 안
 - **실제 평가 자료가 없으면 "합성 결과"로 명시하고 실제 성능은 "미측정"으로 기재**
 
 > 이 지표는 기준표 적용의 정확도이며 식품이 실제로 변질되는 시점을 맞힌 비율이 아니다(리포트 머리말에 명시).
+
+비율에는 95% Wilson 신뢰구간을 함께 적는다. 표본이 작아 구간이 겹치는 차이는 우열로 해석하지 않는다.
+
+### 9.5 비교 실험 (`eval/systems.py`)
+같은 평가셋으로 아래 시스템을 함께 채점한다. 판정 로직은 같게 두고 식별만 바꾼 변형 두 개로 식별 방식의 영향을 떼어 보고, 기존 코드 경로와는 파이프라인 전체를 비교한다.
+
+| 시스템 | 구성 |
+|---|---|
+| `mealfit` | 본 모델 (표준명·검증 별칭 완전 일치) |
+| `mealfit-substring` | 식별만 최장 부분 포함으로 교체 |
+| `mealfit-fuzzy` | 식별만 문자열 유사도(difflib ≥ 0.6) 최근접으로 교체 |
+| `legacy-stockin` | 기존 `MEALFIT_DL_LLM` 코드(바이트 그대로 보관): 라벨 재료명 추출기 + `StorageRuleService.preview_stock_in` |
+
+추가로 **오식별 위험 점검**을 한다. 정답이 '재료 확인 필요'인 품목에 사용자가 조건 확인을 모두 체크했다고 가정하고 날짜가 나오는지 센다. 결과 해석은 `docs/EVALUATION.md`에 정리한다.
 
 ---
 
