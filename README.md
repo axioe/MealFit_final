@@ -63,12 +63,12 @@ streamlit run app/streamlit_app.py
 
 ```powershell
 pip install -e ".[ocr]"                    # PaddleOCR 3.3.2 + PaddlePaddle 3.2.2 (CPU)
-python -m mealfit_expiry ocr-setup         # 모델 2개 받기 (최초 1회, ~/.mealfit/ocr-models)
+python -m mealfit_expiry ocr-setup         # 모델 3개 받기 (최초 1회, ~/.mealfit/ocr-models)
 python -m mealfit_expiry ocr receipt.jpg   # 사진 → 품목 줄 + 구매일 후보
 python eval/ocr_eval.py                    # 합성 영수증 이미지로 OCR 평가
 ```
 
-기본 인식 모델은 `korean_PP-OCRv5_mobile_rec`입니다(흐린 사진에서 v3보다 정확, 약 2배 느림). `--rec-model korean_PP-OCRv3_mobile_rec` 또는 환경 변수 `MEALFIT_OCR_REC_MODEL`로 v3를 고를 수 있습니다. 두 모델을 다 받아 두면 `python eval/ocr_eval.py`가 항목별 비교 리포트(`eval/reports/…-compare.md`)까지 만듭니다. 리포트는 실행할 때 생성되며 저장소에는 올리지 않습니다.
+읽기 전에 문서 방향 분류기(`PP-LCNet_x1_0_doc_ori`, 6.6MB)가 돌아간 사진을 바로 세웁니다. 이전 버전에서 `ocr-setup`을 했다면 한 번 더 실행해 이 모델을 받아야 합니다. 기본 인식 모델은 `korean_PP-OCRv5_mobile_rec`입니다(흐린 사진에서 v3보다 정확, 약 2배 느림). `--rec-model korean_PP-OCRv3_mobile_rec` 또는 환경 변수 `MEALFIT_OCR_REC_MODEL`로 v3를 고를 수 있습니다. 두 모델을 다 받아 두면 `python eval/ocr_eval.py`가 항목별 비교 리포트(`eval/reports/…-compare.md`)까지 만듭니다. 리포트는 실행할 때 생성되며 저장소에는 올리지 않습니다.
 
 화면의 '사진에서 읽기'는 읽은 품목 줄과 구매일을 입력란에 채웁니다. 사용자가 확인·수정한 뒤 예측하며, 판정은 텍스트 입력과 같은 규칙 모델이 합니다. 자세한 내용은 Drive의 OCR 문서에 있습니다.
 

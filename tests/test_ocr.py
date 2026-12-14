@@ -10,7 +10,7 @@ from PIL import Image
 from eval.evaluate import group_receipts, load_rows
 from eval.ocr_eval import cer, evaluate_ocr, pair_lines
 from eval.ocr_receipts import receipt_lines, render
-from mealfit_expiry import load_ruleset
+from mealfit_expiry import load_ruleset, ocr
 from mealfit_expiry.ocr import (Fragment, OcrRow, OcrUnavailable, PaddleOcrEngine, ReceiptImageError,
                                 clean_item_text, extract_items, find_purchase_date, group_rows, load_image,
                                 model_dir, read_receipt, rec_model)
@@ -106,6 +106,14 @@ def test_paddle_engine_reports_missing_models(tmp_path):
         PaddleOcrEngine(tmp_path, rec_name="korean_PP-OCRv3_mobile_rec")
 
 
+def test_paddle_engine_requires_orientation_model(tmp_path):
+    for name in (ocr.DET_MODEL, ocr.REC_MODEL):  # 검출·인식 모델만 있고 방향 분류기가 없는 이전 설치
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "inference.pdiparams").write_bytes(b"x")
+    with pytest.raises(OcrUnavailable, match=ocr.ORI_MODEL):
+        PaddleOcrEngine(tmp_path)
+
+
 def test_rec_model_allowlist(monkeypatch):
     from mealfit_expiry.ocr import REC_MODEL_ENV, rec_model
 
@@ -182,7 +190,8 @@ def test_cli_ocr_command(tmp_path, capsys, monkeypatch):
     assert "구매일 후보: 2026-12-01" in out and "유정란 10구" in out
 
 
-REAL = importlib.util.find_spec("paddleocr") is not None and (model_dir() / rec_model()).is_dir()
+REAL = (importlib.util.find_spec("paddleocr") is not None and (model_dir() / rec_model()).is_dir()
+        and (model_dir() / ocr.ORI_MODEL).is_dir())
 
 
 @pytest.mark.skipif(not REAL, reason="PaddleOCR 또는 OCR 모델이 없음 (pip install -e .[ocr]; ocr-setup)")
@@ -235,3 +244,14 @@ def test_ocr_eval_compares_models(tmp_path):
     assert final.startswith("| 최종 결과 일치 | 92.2% |") and "✗" in final
     data = json.loads((tmp_path / "x-compare.json").read_text(encoding="utf-8"))
     assert set(data["models"]) == set(engines)
+
+
+@pytest.mark.skipif(not REAL, reason="PaddleOCR 또는 OCR 모델이 없음 (pip install -e .[ocr]; ocr-setup)")
+@pytest.mark.parametrize("angle", [90, 180, 270])
+def test_real_paddleocr_reads_rotated_receipt(angle):
+    lines = receipt_lines("R1", "2026-12-01", ["유정란 10구", "흰우유 900ml", "두부 300g", "양파 1.5kg"], 42)
+    image = load_image(render(lines, "clean", 42, "R1")).rotate(angle, expand=True)
+    result = read_receipt(image, PaddleOcrEngine())
+    names = [line.text.split()[0] for line in result.items]
+    assert result.purchase_date == "2026-12-01"
+    assert sum(name in ("유정란", "흰우유", "두부", "양파") for name in names) >= 3
