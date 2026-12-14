@@ -1,0 +1,102 @@
+from dataclasses import replace
+from hashlib import sha256
+from io import StringIO
+from pathlib import Path
+
+import streamlit as st
+
+from repurchase.csv_io import decimal_rate, parse_quantity, read_cases, write_results
+from repurchase.model import predict
+from repurchase.types import InputError
+
+
+SAMPLE = Path(__file__).parent / "fixtures" / "mealfit_synthetic_usage_history_v1.csv"
+BASIS_LABELS = {
+    "USAGE_HISTORY": "일별 사용 이력",
+    "ZERO_USAGE": "관측 기간 사용량 0",
+    "CONFIRMED_CYCLE": "확인된 소진 주기",
+    "SELF_REPORTED": "직접 입력한 한 팩 사용 기간",
+    "PURCHASE_INTERVAL": "같은 수량의 구매 간격",
+    "INSUFFICIENT_HISTORY": "기록 부족",
+}
+
+
+def render_repurchase() -> None:
+    st.title("식재료 소진·재구매 예측")
+    upload = st.sidebar.file_uploader("사용 이력 CSV", type=["csv"])
+    raw = upload.getvalue() if upload is not None else SAMPLE.read_bytes()
+    st.sidebar.caption(upload.name if upload is not None else "달걀·간장·설탕 가상 데이터")
+    cases = read_cases(StringIO(raw.decode("utf-8-sig"), newline=""))
+    by_id = {c.request.case_id: c for c in cases}
+    case_id = st.sidebar.selectbox(
+        "예측할 사례", list(by_id),
+        format_func=lambda key: f"{by_id[key].request.ingredient} · {key}",
+    )
+    source_key = sha256(raw).hexdigest()
+    if st.session_state.get("repurchase_source") != source_key:
+        st.session_state.repurchase_source = source_key
+        st.session_state.repurchase_stocks = {}
+    overrides = st.session_state.repurchase_stocks
+    request = by_id[case_id].request
+    st.header(request.receipt_name or request.ingredient)
+    st.caption(f"{request.user_id}  ·  {request.ingredient}  ·  기준일 {request.date} 마감")
+    previous = overrides.get(case_id, request.stock_before_qty)
+    text = st.text_input(
+        f"구매 직전 잔량 ({request.unit})", value="" if previous is None else str(previous),
+        placeholder="잔량 미상", key=f"stock-{source_key}-{case_id}",
+        help="빈칸은 잔량 미상입니다. 숫자를 바꾸면 구매 직후 재고와 날짜를 다시 계산합니다.",
+    )
+    try:
+        overrides[case_id] = parse_quantity(text)
+    except ValueError as exc:
+        st.error(f"구매 직전 잔량: {exc}")
+        return
+
+    results = []
+    for case in cases:
+        item = case.request
+        if item.case_id in overrides:
+            item = replace(item, stock_before_qty=overrides[item.case_id])
+        results.append(predict(case.history, item))
+    selected = next(row for row in results if row.case_id == case_id)
+    columns = st.columns(3)
+    for column, label, day in zip(
+        columns, ("예상 소진일", "권장 재구매일", "구매 간격 예상일"),
+        (selected.depletion_date, selected.recommended_buy_date, selected.interval_buy_date),
+    ):
+        column.metric(label, day.isoformat() if day else "—", border=True)
+    st.subheader("계산 근거")
+    stock = f"{selected.stock_qty} {request.unit}" if selected.stock_qty is not None else "미상"
+    rate = selected.daily_usage_qty
+    speed = f"{decimal_rate(rate):.6g} {request.unit}/일" if rate is not None else "미상"
+    st.write(f"{BASIS_LABELS[selected.basis]}  ·  구매 직후 재고 {stock}  ·  하루 사용량 {speed}")
+    if selected.observed_days:
+        st.caption(f"{selected.observed_days}일 동안 총 {selected.observed_usage_qty} {request.unit} 사용")
+    elif selected.basis == "PURCHASE_INTERVAL":
+        st.caption(f"같은 수량을 구매한 {selected.comparable_purchase_count}개 날짜의 간격으로 계산했습니다.")
+    elif selected.basis == "SELF_REPORTED":
+        st.caption(f"직접 입력한 한 팩 사용 기간은 {request.reported_pack_days}일입니다.")
+    elif selected.basis == "INSUFFICIENT_HISTORY":
+        st.caption("사용 기록이나 한 팩을 사용하는 데 걸리는 기간이 필요합니다.")
+
+    st.subheader("전체 사례")
+    st.dataframe([{
+        "사례": row.case_id,
+        "품목": by_id[row.case_id].request.ingredient,
+        "예측 근거": BASIS_LABELS[row.basis],
+        "예상 소진일": row.depletion_date,
+        "권장 재구매일": row.recommended_buy_date,
+        "구매 간격 예상일": row.interval_buy_date,
+    } for row in results], hide_index=True)
+    output = StringIO(newline="")
+    write_results(output, results)
+    st.download_button("전체 결과 CSV 다운로드", output.getvalue().encode("utf-8-sig"),
+                       file_name="actual_repurchase.csv", mime="text/csv")
+
+
+if __name__ == "__main__":
+    st.set_page_config(page_title="MealFit | 재구매 예측", layout="wide")
+    try:
+        render_repurchase()
+    except (InputError, UnicodeError, OSError, ArithmeticError) as exc:
+        st.error(f"예측할 수 없습니다. {exc}")
