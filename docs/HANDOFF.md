@@ -25,7 +25,9 @@ pip install -e ".[dev]"
 | 59종 처리 현황 | `python -m mealfit_expiry coverage` |
 | 자동 채점·비교 | `python eval/evaluate.py` → `eval/reports/` |
 | 정답 CSV 변환 | `python eval/import_csv.py 정답.csv --out eval/data/test/real.jsonl` |
-| 전체 테스트 | `python -m pytest` (190개) |
+| 전체 테스트 | `python -m pytest` (218개, PaddleOCR가 없으면 실제 OCR 1개는 건너뜀) |
+| 영수증 사진 OCR (선택) | `pip install -e ".[ocr]"` → `python -m mealfit_expiry ocr-setup` → `python -m mealfit_expiry ocr receipt.jpg` |
+| OCR 평가 | `python eval/ocr_eval.py` → `eval/reports/` |
 
 ## 2. 개발 완료 기준 (PRD)
 
@@ -59,6 +61,17 @@ pip install -e ".[dev]"
 | test | 그릭요거트 플레인 400g | 그릭요거트 / 권장 2026-12-21 | 뒤에 붙은 수식어 (날짜 누락 1건) |
 
 같은 평가셋으로 다른 식별 방식과 기존 `MEALFIT_DL_LLM` 경로도 비교했습니다. 결과는 [EVALUATION.md](EVALUATION.md)에 있습니다. 요약하면, 부분 일치·유사도 식별은 가공품을 원재료로 연결했고, 기존 경로는 조건 확인 없이 날짜를 7건 냈습니다.
+
+### 3.1 사진 입력(OCR) 성능 (합성 이미지, 실제 사진 미측정)
+
+평가용 영수증 10장을 이미지로 그려 PaddleOCR로 읽고, 같은 사용자 입력으로 판정했습니다. 커밋은 `e96d2b6`입니다. 자세한 내용은 [OCR.md](OCR.md)에 있습니다.
+
+| 이미지 | 품목 줄 검출 | 최종 결과 일치 (텍스트 → OCR) | 다른 재료로 오식별 | 날짜 금지 위반 | 구매일 인식 |
+|---|---|---|---|---|---|
+| clean (스캔처럼 깨끗함) | 51/51 | 47/51 → 44/51 (86.3%) | 0 | 0 | 10/10 |
+| photo (흐림·기울임·잡음) | 50/51 | 47/51 → 36/51 (70.6%) | 0 | 0 | 4/10 |
+
+OCR이 틀린 품목은 모두 '재료 확인 필요'로 남았습니다. 사진에서 읽은 줄과 구매일은 입력란에 채워질 뿐이므로, 사용자가 확인하고 고친 뒤 예측합니다.
 
 ## 4. 기획자 인수 재현 절차
 
@@ -112,4 +125,4 @@ python -m mealfit_expiry acceptance
 
 ## 8. 범위 밖 (후속)
 
-사진 업로드와 실시간 OCR 연결, 신규 모델 학습, 사용자 계정, 재고 DB 저장, 운영 배포, Spring/React 연동, CI 구성.
+실제 영수증 사진 평가, 신규 모델 학습, 사용자 계정, 재고 DB 저장, 운영 배포, Spring/React 연동, CI 구성.

@@ -38,3 +38,13 @@ git hash-object src/mealfit_expiry/data/storage-rules-20261202-v2.json   # a1fd5
 ## 3. 재료명 추출 — `label_ingredient_service.py`
 
 1일 차 오후 `normalize.py`·`aliases-v1.json` 작업에서 `_ORIGIN_PREFIX`와 59종 대상 별칭만 선별해 사용 예정(SDD 4.2·부록 A).
+
+## 4. 영수증 OCR 엔진·모델 (반입하지 않음, 설치 시 내려받음)
+
+| 항목 | 값 |
+|---|---|
+| 엔진 | `paddleocr==3.3.2`, `paddlepaddle==3.2.2` — 기존 `MEALFIT_DL_LLM` `ai-service/requirements-ocr.txt`와 같은 버전 |
+| 모델 | `PP-OCRv3_mobile_det`, `korean_PP-OCRv3_mobile_rec` — 기존 `label_ocr_worker.py`의 기본 모델과 같음 |
+| 출처 | PaddleOCR 공식 모델 저장소 (`python -m mealfit_expiry ocr-setup`이 PaddleX를 통해 내려받음) |
+| 저장소 반입 | 하지 않음. 코드는 기존 서비스 코드를 복사하지 않고 새로 작성했다(행 묶기·품목 구간 규칙은 기존 `receipt_parser.py`의 키워드 목록을 줄여 참고) |
+

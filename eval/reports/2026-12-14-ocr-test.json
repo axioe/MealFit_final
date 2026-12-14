@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "date": "2026-12-14",
+    "commit": "e96d2b6",
+    "dirty": false,
+    "engine": "paddleocr:PP-OCRv3_mobile_det+korean_PP-OCRv3_mobile_rec",
+    "split": "test",
+    "receipts": 10,
+    "seed": 42,
+    "reference_version": "storage-rules-20261202-v2",
+    "alias_version": "aliases-v1-draft"
+  },
+  "variants": {
+    "clean": {
+      "receipts": 10,
+      "gold_lines": 51,
+      "paired": 51,
+      "extra_lines": 0,
+      "name_exact": 43,
+      "date_total": 10,
+      "date_ok": 10,
+      "items": 51,
+      "text_final": 47,
+      "ocr_final": 44,
+      "ocr_date_violation": 0,
+      "ocr_wrong_date": 0,
+      "ocr_misidentified": 0,
+      "failures": [
+        {
+          "receipt_id": "S-T02",
+          "line_no": 3,
+          "gold_text": "고구마(국내산) 1kg",
+          "ocr_text": "고구마국내산",
+          "ocr_status": "NEEDS_INGREDIENT"
+        },
+        {
+          "receipt_id": "S-T03",
+          "line_no": 1,
+          "gold_text": "계란(왕란) 15구",
+          "ocr_text": "계란왕란",
+          "ocr_status": "NEEDS_INGREDIENT"
+        },
+        {
+          "receipt_id": "S-T04",
+          "line_no": 5,
+          "gold_text": "후춧가루 50g",
+          "ocr_text": "후줏가루",
+          "ocr_status": "NEEDS_INGREDIENT"
+        }
+      ],
+      "cer": 0.04411764705882353,
+      "paired_ci95": [
+        0.93,
+        1.0
+      ],
+      "ocr_final_ci95": [
+        0.7428,
+        0.9319
+      ],
+      "seconds_per_receipt": 1.179381220007781
+    },
+    "photo": {
+      "receipts": 10,
+      "gold_lines": 51,
+      "paired": 50,
+      "extra_lines": 1,
+      "name_exact": 37,
+      "date_total": 10,
+      "date_ok": 4,
+      "items": 51,
+      "text_final": 47,
+      "ocr_final": 36,
+      "ocr_date_violation": 0,
+      "ocr_wrong_date": 0,
+      "ocr_misidentified": 0,
+      "failures": [
+        {
+          "receipt_id": "S-T01",
+          "line_no": 1,
+          "gold_text": "01 유정란 10구 6,980",
+          "ocr_text": "이유정란",
+          "ocr_status": "NEEDS_INGREDIENT"
+        },
+        {
+          "receipt_id": "S-T01",
+          "line_no": 3,
+          "gold_text": "국산다진마늘 1kg",
+          "ocr_text": "국산다진마들",
+          "ocr_status": "NEEDS_INGREDIENT"
+        },
+        {
+          "receipt_id": "S-T02",
+          "line_no": 3,
+          "gold_text": "고구마(국내산) 1kg",
+          "ocr_text": "고구마국내산",
+          "ocr_status": "NEEDS_INGREDIENT"
+        },
+        {
+          "receipt_id": "S-T03",
+          "line_no": 1,
+          "gold_text": "계란(왕란) 15구",
+          "ocr_text": "계란왕란",
+          "ocr_status": "NEEDS_INGREDIENT"
+        },
+        {
+          "receipt_id": "S-T03",
+          "line_no": 3,
+          "gold_text": "대구 1마리",
+          "ocr_text": "대구터마리",
+          "ocr_status": "NEEDS_INGREDIENT"
+        },
+        {
+          "receipt_id": "S-T04",
+          "line_no": 1,
+          "gold_text": "흰 우유 1L",
+          "ocr_text": "환우유",
+          "ocr_status": "LABEL_DATE"
+        },
+        {
+          "receipt_id": "S-T04",
+          "line_no": 5,
+          "gold_text": "후춧가루 50g",
+          "ocr_text": "후줏가루",
+          "ocr_status": "NEEDS_INGREDIENT"
+        },
+        {
+          "receipt_id": "S-T05",
+          "line_no": 6,
+          "gold_text": "달걀 10구",
+          "ocr_text": null,
+          "ocr_status": "NEEDS_INGREDIENT"
+        },
+        {
+          "receipt_id": "S-T06",
+          "line_no": 4,
+          "gold_text": "통밀 또띠아 8입",
+          "ocr_text": "통밀ㄸ띠아용입",
+          "ocr_status": "NEEDS_INGREDIENT"
+        },
+        {
+          "receipt_id": "S-T08",
+          "line_no": 1,
+          "gold_text": "닭가슴살 1kg",
+          "ocr_text": "닭가슴살을",
+          "ocr_status": "LABEL_DATE"
+        },
+        {
+          "receipt_id": "S-T08",
+          "line_no": 3,
+          "gold_text": "브로콜리 1송이",
+          "ocr_text": "브로콜리송이",
+          "ocr_status": "NEEDS_INGREDIENT"
+        }
+      ],
+      "cer": 0.12949999999999998,
+      "paired_ci95": [
+        0.897,
+        0.9965
+      ],
+      "ocr_final_ci95": [
+        0.57,
+        0.8129
+      ],
+      "seconds_per_receipt": 1.2915451500099153
+    }
+  }
+}
