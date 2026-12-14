@@ -26,8 +26,8 @@ pip install -e ".[dev]"
 | 자동 채점·비교 | `python eval/evaluate.py` → `eval/reports/` |
 | 정답 CSV 변환 | `python eval/import_csv.py 정답.csv --out eval/data/test/real.jsonl` |
 | 전체 테스트 | `python -m pytest` (218개, PaddleOCR가 없으면 실제 OCR 1개는 건너뜀) |
-| 영수증 사진 OCR (선택) | `pip install -e ".[ocr]"` → `python -m mealfit_expiry ocr-setup` → `python -m mealfit_expiry ocr receipt.jpg` |
-| OCR 평가 | `python eval/ocr_eval.py` → `eval/reports/` |
+| 영수증 사진 OCR (선택) | `pip install -e ".[ocr]"` → `python -m mealfit_expiry ocr-setup` → `python -m mealfit_expiry ocr receipt.jpg` (기본 인식 모델 v5) |
+| OCR 평가·모델 비교 | `python eval/ocr_eval.py` → `eval/reports/…-v5.md`, `…-v3.md`, `…-compare.md` (v3는 `ocr-setup --rec-model korean_PP-OCRv3_mobile_rec`로 받아 두면 자동 비교) |
 
 ## 2. 개발 완료 기준 (PRD)
 
@@ -64,16 +64,16 @@ pip install -e ".[dev]"
 
 ### 3.1 사진 입력(OCR) 성능 (합성 이미지, 실제 사진 미측정)
 
-평가용 영수증 10장을 이미지로 그려 PaddleOCR로 읽고, 같은 사용자 입력으로 판정했습니다. 커밋은 `d4268da`입니다. 자세한 내용은 [OCR.md](OCR.md)에 있습니다.
+평가용 영수증 10장을 이미지로 그려 PaddleOCR로 읽고, 같은 사용자 입력으로 판정했습니다. 커밋은 `b7567dd`이고, 두 모델의 항목별 비교는 [비교 리포트](../eval/reports/2026-12-14-ocr-test-compare.md)에 있습니다. 자세한 내용은 [OCR.md](OCR.md)에 있습니다.
 
 | 이미지 | 인식 모델 | 최종 결과 일치 (텍스트 47/51 → OCR) | 다른 재료로 오식별 | 날짜 금지 위반 | 구매일 인식 | 영수증당 시간 |
 |---|---|---|---|---|---|---|
-| clean (스캔처럼 깨끗함) | v3 (기본) | 44/51 (86.3%) | 0 | 0 | 10/10 | 1.2초 |
-| clean | v5 | 45/51 (88.2%) | 0 | 0 | 10/10 | 2.6초 |
-| photo (흐림·기울임·잡음) | v3 (기본) | 36/51 (70.6%) | 0 | 0 | 4/10 | 1.3초 |
-| photo | v5 | 46/51 (90.2%) | 0 | 0 | 10/10 | 2.7초 |
+| clean (스캔처럼 깨끗함) | **v5 (기본)** | 45/51 (88.2%) | 0 | 0 | 10/10 | 2.4초 |
+| clean | v3 | 44/51 (86.3%) | 0 | 0 | 10/10 | 1.3초 |
+| photo (흐림·기울임·잡음) | **v5 (기본)** | 46/51 (90.2%) | 0 | 0 | 10/10 | 2.6초 |
+| photo | v3 | 36/51 (70.6%) | 0 | 0 | 4/10 | 1.3초 |
 
-OCR이 틀린 품목은 모두 '재료 확인 필요'로 남았습니다. v5 인식 모델이 흐린 사진에서 훨씬 정확하지만 약 2배 느립니다. 기본값을 무엇으로 할지는 결정이 필요합니다(5장 O1). 사진에서 읽은 줄과 구매일은 입력란에 채워질 뿐이므로, 사용자가 확인하고 고친 뒤 예측합니다.
+OCR이 틀린 품목은 모두 '재료 확인 필요'로 남았습니다. 흐린 사진에서 정확도가 높은 v5를 기본 인식 모델로 정했습니다(약 2배 느림, v3는 환경 변수로 선택 가능). 사진에서 읽은 줄과 구매일은 입력란에 채워질 뿐이므로, 사용자가 확인하고 고친 뒤 예측합니다.
 
 ## 4. 기획자 인수 재현 절차
 
@@ -110,7 +110,6 @@ python -m mealfit_expiry acceptance
 | E4 | 실제 영수증 평가 자료 제공 | 없음 → 실제 성능 미측정 | [eval/templates/](../eval/templates/README.md)에 CSV 양식 |
 | Q3 | 표시 날짜 종류를 모를 때 날짜를 보여줄지 | 날짜 표시 + "종류 확인" 문구 | SDD 11장 |
 | Q5 | 구매일 미확인 + 구매 직후 보관 | 구매일 입력 요청 (오늘로 대체하지 않음) | SDD 11장 |
-| O1 | OCR 기본 인식 모델: v3(빠름) 또는 v5(흐린 사진 정확도 70.6% → 90.2%, 약 2배 느림) | v3 (기존 서비스와 같음) | [OCR.md](OCR.md) 5장 |
 | U1 | 화면의 '첫 자동 판정'을 첫 예측 시점으로 고정할지, 매번 다시 계산할지 | 첫 예측 시점에 고정 (영수증이 바뀌면 초기화) | PR #3 |
 
 ## 6. 실제 영수증으로 다시 평가하는 방법

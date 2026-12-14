@@ -1,14 +1,14 @@
 {
   "meta": {
     "date": "2026-12-14",
-    "commit": "d4268da",
+    "commit": "b7567dd",
     "dirty": false,
-    "engine": "paddleocr:PP-OCRv3_mobile_det+korean_PP-OCRv5_mobile_rec",
     "split": "test",
     "receipts": 10,
     "seed": 42,
     "reference_version": "storage-rules-20261202-v2",
-    "alias_version": "aliases-v1-draft"
+    "alias_version": "aliases-v1-draft",
+    "engine": "paddleocr:PP-OCRv3_mobile_det+korean_PP-OCRv5_mobile_rec"
   },
   "variants": {
     "clean": {
@@ -50,7 +50,7 @@
         0.7662,
         0.945
       ],
-      "seconds_per_receipt": 2.5616586999967694
+      "seconds_per_receipt": 2.3993936500162816
     },
     "photo": {
       "receipts": 10,
@@ -84,7 +84,7 @@
         0.7902,
         0.9574
       ],
-      "seconds_per_receipt": 2.6513556399731897
+      "seconds_per_receipt": 2.570223149994854
     }
   }
 }
