@@ -368,7 +368,9 @@ def main(argv: list[str] | None = None) -> int:
     meta = {
         "generated_on": date.today().isoformat(),
         "commit": _git("rev-parse", "--short", "HEAD"),
-        "dirty": bool(_git("status", "--porcelain")),
+        # 결과에 영향을 주는 경로만 본다(추적되지 않은 평가 데이터도 포함).
+        "dirty": bool(_git("status", "--porcelain", "--", "src", "eval/data", "eval/evaluate.py", "eval/systems.py",
+                           "eval/baselines")),
         "command": "python eval/evaluate.py " + " ".join(argv if argv is not None else sys.argv[1:]),
         "reference_version": ruleset.reference_version,
         "rules_sha256": ruleset.table.sha256,
