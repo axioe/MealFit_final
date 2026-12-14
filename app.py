@@ -35,9 +35,9 @@ def render_repurchase() -> None:
     )
     tuned_percent = int(TUNED_SAFETY_RATIO * 100)
     safety_percent = st.sidebar.number_input(
-        "안전 여유 (예상 기간 대비 %)", min_value=0, max_value=90, value=0, step=5,
-        help=f"0이면 PRD 정의(소진일 - 미리 장볼 일수)를 따릅니다. 비교·튜닝 실험에서는 {tuned_percent}%일 때 "
-             "권장일을 따랐을 때의 품절률이 품목별 10% 이하였습니다.",
+        "안전 여유 (예상 기간 대비 %)", min_value=0, max_value=90, value=tuned_percent, step=5,
+        help=f"기본 {tuned_percent}%. 비교·튜닝 실험에서 권장일을 따랐을 때의 품절률이 품목별 10% 이하가 된 "
+             "값입니다. 0이면 여유 없이 '소진일 - 미리 장볼 일수'로 계산합니다.",
     )
     safety_ratio = Fraction(int(safety_percent), 100)
     source_key = sha256(raw).hexdigest()

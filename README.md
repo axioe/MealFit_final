@@ -115,20 +115,22 @@ python -m streamlit run app.py
 
 ```sh
 python -m repurchase.cli --input fixtures/mealfit_synthetic_usage_history_v1.csv --output actual_repurchase.csv
-python verify_repurchase.py fixtures/mealfit_expected_repurchase_v1.csv actual_repurchase.csv
+python verify_repurchase.py fixtures/mealfit_expected_repurchase_v2.csv actual_repurchase.csv
 ```
 
 첫 명령은 사례별 예측 한 행을 생성한다. 두 번째 명령은 10개 사례의 PASS/FAIL을 각각 출력한다. 모두 일치하면 마지막 줄은 `PASS: 10/10 cases passed`다. 검증기 종료 코드 1은 사례 또는 값 불일치, 2는 파일·형식 오류다.
 
 입력 파일은 UTF-8 CSV로 저장한다. 한 `case_id` 안에서 사용자·표준 품목·단위를 동일하게 유지하고 마지막 행을 `PREDICT`로 쓴다. 이전 행에는 기준일보다 앞선 `OBSERVED_DAY`, `COMPLETE_CYCLE`, `PURCHASE_ONLY`가 올 수 있다. 빈 수량은 미상이고 0은 확인된 값이다. 10개 사례는 계산 규칙을 검사하는 가상 데이터다. [재구매 모델 SDD](https://docs.google.com/document/d/1FSCfoAio7yG6cKYnJ0-Q4tWVcKri19tnf1KBLLFQ0x8/edit)
 
-### 안전 여유(선택)
+### 권장 재구매일과 안전 여유
 
-권장 재구매일은 PRD 정의대로 `예상 소진일 - 미리 장볼 일수`다. 비교·튜닝 실험(아래)에서 이 정의로는 권장일을 따라도 약 3건 중 1건이 그 전에 떨어졌다. `--safety-ratio`를 주면 권장일을 `내림(소진까지 일수 × 비율)`일 더 앞당긴다. 기본값은 0(PRD 정의)이고, `tuned`는 실험으로 고른 0.4다. 화면에서는 사이드바 '안전 여유 (예상 기간 대비 %)'로 같은 값을 바꾼다. 예상 소진일은 바뀌지 않는다.
+권장 재구매일 = `예상 소진일 - 미리 장볼 일수 - 안전 여유`이고, 안전 여유는 `내림(소진까지 일수 × 0.4)`일이다. 비교·튜닝 실험(아래)에서 여유 없이 `예상 소진일 - 미리 장볼 일수`로 권장하면 권장일을 따라도 약 3건 중 1건이 그 전에 떨어졌고, 40%를 두면 품목별 5~8%로 줄었다. 예상 소진일은 바뀌지 않는다. 기대값은 `mealfit_expected_repurchase_v2.csv`다.
+
+`--safety-ratio`로 비율을 바꾼다. `0`이면 여유 없이 계산하며 이전 기대값 `mealfit_expected_repurchase_v1.csv`와 일치한다. 화면에서는 사이드바 '안전 여유 (예상 기간 대비 %)'(기본 40)로 같은 값을 바꾼다.
 
 ```sh
-python -m repurchase.cli --input fixtures/mealfit_synthetic_usage_history_v1.csv --output actual_repurchase_safety40.csv --safety-ratio tuned
-python verify_repurchase.py fixtures/mealfit_expected_repurchase_v1_safety40.csv actual_repurchase_safety40.csv
+python -m repurchase.cli --input fixtures/mealfit_synthetic_usage_history_v1.csv --output actual_repurchase_no_buffer.csv --safety-ratio 0
+python verify_repurchase.py fixtures/mealfit_expected_repurchase_v1.csv actual_repurchase_no_buffer.csv
 ```
 
 ### 모델 비교·튜닝 실험

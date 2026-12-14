@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from .csv_io import read_cases, write_results
-from .model import TUNED_SAFETY_RATIO, predict
+from .model import DEFAULT_SAFETY_RATIO, TUNED_SAFETY_RATIO, predict
 from .types import InputError
 
 
@@ -26,9 +26,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
-        "--safety-ratio", type=safety_ratio, default=Fraction(0), metavar="비율",
-        help="권장 재구매일을 소진까지 일수 × 비율(내림)만큼 더 앞당긴다. 기본 0(PRD 정의). "
-             f"tuned는 실험으로 고른 {float(TUNED_SAFETY_RATIO):g}.",
+        "--safety-ratio", type=safety_ratio, default=DEFAULT_SAFETY_RATIO, metavar="비율",
+        help="권장 재구매일을 소진까지 일수 × 비율(내림)만큼 더 앞당긴다. "
+             f"기본 {float(DEFAULT_SAFETY_RATIO):g}(실험으로 고른 값, tuned와 같음). 0이면 여유 없이 계산한다.",
     )
     args = parser.parse_args(argv)
     temporary = None

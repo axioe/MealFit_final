@@ -48,9 +48,10 @@ def select_evidence(history: list[Event], request: Event) -> Evidence:
     return Evidence("INSUFFICIENT_HISTORY", comparable_purchase_count=len(purchase_dates))
 
 
-# 실험 E8(experiments/repurchase)에서 고른 안전 여유 비율. 품절률 목표 10%를 기준으로 골랐으며
-# 권장 재구매일의 정의(PRD)를 바꾸므로 기본값은 0(미적용)이고, CLI·화면에서 켤 때 이 값을 쓴다.
+# 실험 E8(experiments/repurchase)에서 고른 안전 여유 비율. 품절률 목표 10%를 기준으로 골랐다.
+# 2026-12-14 기획 결정으로 기본값이 되었다(PRD 권장 재구매일 정의). 0을 주면 여유 없이 계산한다.
 TUNED_SAFETY_RATIO = Fraction(2, 5)
+DEFAULT_SAFETY_RATIO = TUNED_SAFETY_RATIO
 
 
 def safety_days(days: int, safety_ratio: Fraction) -> int:
@@ -59,7 +60,8 @@ def safety_days(days: int, safety_ratio: Fraction) -> int:
 
 
 def dates_for_stock(as_of: date, stock: Decimal | None, rate: Fraction | None,
-                    lead_days: int, safety_ratio: Fraction = Fraction(0)) -> tuple[date | None, date | None]:
+                    lead_days: int, safety_ratio: Fraction = DEFAULT_SAFETY_RATIO
+                    ) -> tuple[date | None, date | None]:
     if stock is None:
         return None, None
     if rate is None or rate <= 0:
@@ -70,10 +72,12 @@ def dates_for_stock(as_of: date, stock: Decimal | None, rate: Fraction | None,
     return depletion, recommended
 
 
-def predict(history: list[Event], request: Event, safety_ratio: Fraction = Fraction(0)) -> Prediction:
+def predict(history: list[Event], request: Event,
+            safety_ratio: Fraction = DEFAULT_SAFETY_RATIO) -> Prediction:
     """해석된 한 사례의 구매일 마감 재고를 기준으로 예측한다.
 
-    safety_ratio > 0이면 권장 재구매일을 '소진까지 일수 × 비율(내림)'만큼 더 앞당긴다.
+    권장 재구매일은 소진일에서 미리 장볼 일수와 안전 여유 '내림(소진까지 일수 × 비율)'을 뺀다.
+    기본 비율은 0.4이고, 0을 주면 여유 없이 소진일 - 미리 장볼 일수다.
     """
     if not 0 <= safety_ratio < 1:
         raise ValueError("안전 여유 비율은 0 이상 1 미만이어야 합니다.")
