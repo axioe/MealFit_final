@@ -30,7 +30,7 @@ def _style():
 
 
 def _title(ax, title, subtitle):
-    ax.set_title(title, loc="left", fontsize=12, color=INK, pad=22, fontweight="bold")
+    ax.set_title(title, loc="left", fontsize=12, color=INK, pad=22 + 13 * subtitle.count("\n"), fontweight="bold")
     ax.text(0, 1.02, subtitle, transform=ax.transAxes, fontsize=9, color=INK2, va="bottom")
 
 
@@ -84,8 +84,8 @@ def model_comparison(e3: pd.DataFrame, path: Path):
     ax.set_xlim(0, float(o["objective"].max()) * 100 * 1.9)
     n = int(o.loc[o["후보"] == "전체 평균(현재)", "n"].iloc[0])
     _title(ax, "학습이 필요 없는 방법은 현재 규칙과 같거나 더 나빴다",
-           f"평가용 구매 {n:,}건. 현재 대비 차이는 같은 사례끼리 비교(가구 단위 부트스트랩 95%). "
-           "회색은 미래를 아는 참고 상한.")
+           f"현재 규칙이 날짜를 낸 평가용 구매 {n:,}건 기준. 회색은 미래를 아는 참고 상한.\n"
+           "현재 대비 차이는 같은 사례끼리 비교(가구 단위 부트스트랩 95%).")
     fig.savefig(path)
     plt.close(fig)
 
@@ -104,9 +104,12 @@ def learning_curve(e4: pd.DataFrame, path: Path):
     ax.text(x[-1], rule * 100 + 0.6, "현재 규칙(학습 데이터 불필요)", color=INK, fontsize=9, ha="right", va="bottom")
     ax.annotate("Gradient Boosting(가구 간 학습)", (x[0], g["gb"].iloc[0] * 100), xytext=(10, -4),
                 textcoords="offset points", ha="left", va="top", fontsize=9, color=INK)
-    for xi, c, v in zip(x, g["cases"], g["gb"]):
-        ax.annotate(f"{c:,.0f}건", (xi, v * 100), xytext=(0, 8), textcoords="offset points", ha="center",
+    # 곡선이 오른쪽 아래로 내려가므로 첫 점은 위, 나머지는 선이 없는 왼쪽 아래에 사례 수를 적는다.
+    for i, (xi, c, v) in enumerate(zip(x, g["cases"], g["gb"])):
+        off, ha, va = ((0, 8), "center", "bottom") if i == 0 else ((-5, -5), "right", "top")
+        ax.annotate(f"{c:,.0f}건", (xi, v * 100), xytext=off, textcoords="offset points", ha=ha, va=va,
                     fontsize=8, color=INK2)
+    ax.set_ylim(bottom=float(g["lo"].min()) * 100 - 1.2)  # 마지막 점 아래 사례 수가 축에 닿지 않게
     ax.set_xscale("log")
     ax.set_xticks(x)
     ax.set_xticklabels([str(v) for v in x])
@@ -130,13 +133,14 @@ def buffer_tradeoff(e8: pd.DataFrame, chosen: tuple[str, float], target: float, 
                 ms=6, markeredgecolor="white", markeredgewidth=1.5, label=label)
     base = d[(d["방식"] == "고정 일수") & (d["값"] == 0)].iloc[0]
     pick = d[(d["방식"] == chosen[0]) & (np.isclose(d["값"], chosen[1]))].iloc[0]
-    for row, text, off in ((base, "현재: 하루 전 권장, 여유 없음", (-10, 14)),
-                           (pick, f"제안: 예상 기간의 {chosen[1]:.0%}", (14, -4))):
-        ax.scatter(row["품절률(품목 평균)"] * 100, row["조기 비율(품목 평균)"] * 100, s=110, facecolor="none",
-                   edgecolor=INK, lw=1.5, zorder=5)
-        ax.annotate(text, (row["품절률(품목 평균)"] * 100, row["조기 비율(품목 평균)"] * 100), xytext=off,
-                    textcoords="offset points", fontsize=9, color=INK, ha="right" if off[0] < 0 else "left",
-                    fontweight="bold")
+    # 라벨은 선이 지나지 않는 빈 곳(현재: 왼쪽 위, 제안: 아래)에 두고 가는 선으로 점과 잇는다.
+    for row, text, off in ((base, "현재\n하루 전 권장, 여유 없음", (-30, 52)),
+                           (pick, f"제안\n예상 기간의 {chosen[1]:.0%}", (-14, -62))):
+        xy = (row["품절률(품목 평균)"] * 100, row["조기 비율(품목 평균)"] * 100)
+        ax.scatter(*xy, s=110, facecolor="none", edgecolor=INK, lw=1.5, zorder=5)
+        ax.annotate(text, xy, xytext=off, textcoords="offset points", fontsize=9, color=INK, ha="center",
+                    va="center", fontweight="bold", linespacing=1.4,
+                    arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8, shrinkA=2, shrinkB=7))
     ax.axvline(target * 100, color=INK2, lw=1, ls=":")
     ax.text(target * 100 + 0.4, 21, f"품절 {target:.0%} 목표", fontsize=8.5, color=INK2, va="bottom")
     ax.set_xlabel("권장일을 따랐는데 그 전에 다 떨어진 비율(%)")
