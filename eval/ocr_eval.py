@@ -2,6 +2,7 @@
 
     python eval/ocr_eval.py                 # test 분할, clean·photo 두 종류
     python eval/ocr_eval.py --split dev --variants photo
+    python eval/ocr_eval.py --rec-model korean_PP-OCRv5_mobile_rec --name 2026-12-14-ocr-test-v5
 
 평가 데이터의 영수증을 이미지로 그린 뒤(eval/ocr_receipts.py) OCR로 읽어 다음을 잰다.
   - 품목 줄 검출: 정답 품목 줄 중 OCR 품목 줄과 짝지어진 비율, 품목이 아닌데 품목으로 나온 줄
@@ -206,6 +207,7 @@ def main(argv: list[str] | None = None, engine: OcrEngine | None = None) -> int:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--out", type=Path, default=ROOT / "eval" / "reports")
     parser.add_argument("--name")
+    parser.add_argument("--rec-model", help="한국어 인식 모델 (기본 korean_PP-OCRv3_mobile_rec)")
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -213,7 +215,7 @@ def main(argv: list[str] | None = None, engine: OcrEngine | None = None) -> int:
     rows = [r for r in load_rows(sorted(args.data.rglob("*.jsonl")), ruleset) if r.split == args.split]
     if engine is None:
         from mealfit_expiry.ocr import PaddleOcrEngine
-        engine = PaddleOcrEngine()
+        engine = PaddleOcrEngine(rec_name=args.rec_model)
     report = evaluate_ocr(rows, engine, args.variants, ruleset, args.seed)
     meta = dict(date=date.today().isoformat(), commit=_git("rev-parse", "--short", "HEAD"),
                 dirty=bool(_git("status", "--porcelain", "--", "src", "eval")), engine=engine.name,

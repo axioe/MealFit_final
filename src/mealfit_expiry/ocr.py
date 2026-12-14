@@ -20,7 +20,10 @@ from pathlib import Path
 from typing import Any, Protocol
 
 DET_MODEL = "PP-OCRv3_mobile_det"
-REC_MODEL = "korean_PP-OCRv3_mobile_rec"
+REC_MODEL = "korean_PP-OCRv3_mobile_rec"  # 기본값 (기존 서비스와 같음)
+# 비교·교체용으로 허용하는 한국어 인식 모델. 환경 변수 MEALFIT_OCR_REC_MODEL로 고른다.
+REC_MODELS = ("korean_PP-OCRv3_mobile_rec", "korean_PP-OCRv5_mobile_rec")
+REC_MODEL_ENV = "MEALFIT_OCR_REC_MODEL"
 MODEL_DIR_ENV = "MEALFIT_OCR_MODEL_DIR"
 DEFAULT_MODEL_DIR = Path.home() / ".mealfit" / "ocr-models"
 MAX_IMAGE_BYTES = 10 * 1024 ** 2
@@ -238,26 +241,34 @@ def model_dir() -> Path:
     return Path(os.environ.get(MODEL_DIR_ENV) or DEFAULT_MODEL_DIR)
 
 
+def rec_model(name: str | None = None) -> str:
+    name = name or os.environ.get(REC_MODEL_ENV) or REC_MODEL
+    if name not in REC_MODELS:
+        raise OcrUnavailable(f"허용하지 않은 인식 모델입니다: {name} (가능: {', '.join(REC_MODELS)})")
+    return name
+
+
 class PaddleOcrEngine:
     """PaddleOCR 3.x, CPU. 모델은 `python -m mealfit_expiry ocr-setup`으로 한 번 받아 둔다."""
 
-    def __init__(self, models: Path | None = None):
+    def __init__(self, models: Path | None = None, rec_name: str | None = None):
         models = Path(models or model_dir())
-        det, rec = models / DET_MODEL, models / REC_MODEL
+        rec_name = rec_model(rec_name)
+        det, rec = models / DET_MODEL, models / rec_name
         missing = [d.name for d in (det, rec) if not (d / "inference.pdiparams").is_file()]
         if missing:
             raise OcrUnavailable(f"OCR 모델 파일이 없습니다({', '.join(missing)}). "
-                                 "`python -m mealfit_expiry ocr-setup`을 먼저 실행해 주세요.")
+                                 f"`python -m mealfit_expiry ocr-setup --rec-model {rec_name}`을 먼저 실행해 주세요.")
         # 모델은 로컬 파일만 쓴다. 시작할 때 모델 저장소 접속 확인을 하지 않게 한다.
         os.environ.setdefault("DISABLE_MODEL_SOURCE_CHECK", "True")
         try:
             from paddleocr import PaddleOCR
         except ImportError:
             raise OcrUnavailable("PaddleOCR가 설치되지 않았습니다. `pip install -e \".[ocr]\"`로 설치해 주세요.") from None
-        self.name = f"paddleocr:{DET_MODEL}+{REC_MODEL}"
+        self.name = f"paddleocr:{DET_MODEL}+{rec_name}"
         self._ocr = PaddleOCR(
             text_detection_model_name=DET_MODEL, text_detection_model_dir=str(det),
-            text_recognition_model_name=REC_MODEL, text_recognition_model_dir=str(rec),
+            text_recognition_model_name=rec_name, text_recognition_model_dir=str(rec),
             use_doc_orientation_classify=False, use_doc_unwarping=False, use_textline_orientation=False,
             device="cpu", text_det_limit_side_len=1600, text_det_limit_type="max")
 
@@ -272,16 +283,17 @@ class PaddleOcrEngine:
         return out
 
 
-def setup_models(target: Path | None = None) -> Path:
-    """PaddleOCR 공식 저장소에서 두 모델을 받아 target에 둔다(최초 1회)."""
+def setup_models(target: Path | None = None, rec_name: str | None = None) -> Path:
+    """PaddleOCR 공식 저장소에서 검출·인식 모델을 받아 target에 둔다(최초 1회)."""
     target = Path(target or model_dir())
+    rec_name = rec_model(rec_name)
     try:
         from paddleocr import TextDetection, TextRecognition
     except ImportError:
         raise OcrUnavailable("PaddleOCR가 설치되지 않았습니다. `pip install -e \".[ocr]\"`로 설치해 주세요.") from None
     import shutil
 
-    for name, cls in ((DET_MODEL, TextDetection), (REC_MODEL, TextRecognition)):
+    for name, cls in ((DET_MODEL, TextDetection), (rec_name, TextRecognition)):
         dest = target / name
         if (dest / "inference.pdiparams").is_file():
             continue

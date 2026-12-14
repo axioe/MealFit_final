@@ -102,6 +102,18 @@ def test_load_image_upscales_small_and_rejects_bad_input():
 def test_paddle_engine_reports_missing_models(tmp_path):
     with pytest.raises(OcrUnavailable, match="ocr-setup"):
         PaddleOcrEngine(tmp_path)
+    with pytest.raises(OcrUnavailable, match="ocr-setup --rec-model korean_PP-OCRv5_mobile_rec"):
+        PaddleOcrEngine(tmp_path, rec_name="korean_PP-OCRv5_mobile_rec")
+
+
+def test_rec_model_allowlist(monkeypatch):
+    from mealfit_expiry.ocr import REC_MODEL_ENV, rec_model
+
+    assert rec_model() == "korean_PP-OCRv3_mobile_rec"
+    monkeypatch.setenv(REC_MODEL_ENV, "korean_PP-OCRv5_mobile_rec")
+    assert rec_model() == "korean_PP-OCRv5_mobile_rec"
+    with pytest.raises(OcrUnavailable, match="허용하지 않은"):
+        rec_model("../../evil")
 
 
 def test_renderer_is_deterministic_and_valid():
@@ -158,7 +170,7 @@ def test_cli_ocr_command(tmp_path, capsys, monkeypatch):
     lines = receipt_lines("R1", "2026-12-01", ["유정란 10구", "우유 1L"], 42)
 
     class Engine(LinesEngine):
-        def __init__(self):
+        def __init__(self, rec_name=None):
             super().__init__([lines])
 
     monkeypatch.setattr(ocr, "PaddleOcrEngine", Engine)

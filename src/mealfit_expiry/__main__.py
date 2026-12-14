@@ -35,9 +35,11 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("coverage", help="59종 처리 현황")
     sub.add_parser("acceptance", help="PRD 인수 사례 7건 재현 (실패 시 종료 코드 1)")
-    sub.add_parser("ocr-setup", help="OCR 모델 2개를 받아 둔다 (최초 1회)")
+    setup = sub.add_parser("ocr-setup", help="OCR 검출·인식 모델을 받아 둔다 (최초 1회)")
+    setup.add_argument("--rec-model", help="한국어 인식 모델 (기본 korean_PP-OCRv3_mobile_rec)")
     ocr = sub.add_parser("ocr", help="영수증 사진에서 품목 줄과 구매일 후보를 읽는다")
     ocr.add_argument("image", type=Path)
+    ocr.add_argument("--rec-model", help="한국어 인식 모델 (기본: 환경 변수 MEALFIT_OCR_REC_MODEL 또는 v3)")
 
     args = parser.parse_args(argv)
     if args.command == "coverage":
@@ -47,10 +49,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "ocr-setup":
         from mealfit_expiry.ocr import setup_models
 
-        print(f"OCR 모델: {setup_models()}")
+        print(f"OCR 모델: {setup_models(rec_name=args.rec_model)}")
         return 0
     if args.command == "ocr":
-        return _ocr(args.image)
+        return _ocr(args.image, args.rec_model)
 
     ruleset = load_ruleset(args.rules, args.aliases, expected_sha256=args.rules_sha256)
     if args.input:
@@ -108,11 +110,11 @@ def _acceptance() -> int:
     return 0 if passed == len(results) else 1
 
 
-def _ocr(path: Path) -> int:
+def _ocr(path: Path, rec_name: str | None = None) -> int:
     from mealfit_expiry.ocr import PaddleOcrEngine, load_image, read_receipt
 
     sys.stdout.reconfigure(encoding="utf-8")
-    result = read_receipt(load_image(path.read_bytes()), PaddleOcrEngine())
+    result = read_receipt(load_image(path.read_bytes()), PaddleOcrEngine(rec_name=rec_name))
     print(f"# 구매일 후보: {result.purchase_date or '없음'} · 행 {result.rows}개 중 품목 {len(result.items)}개")
     for line in result.items:
         print(f"{line.text}{'    # 신뢰도 낮음 %.2f' % line.confidence if line.low_confidence else ''}")
