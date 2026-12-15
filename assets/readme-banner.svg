@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="MealFit 밀핏: 식재료 보관 날짜와 재구매 시점 예측">
+  <rect width="1200" height="300" fill="#123F34"/>
+  <rect x="860" y="0" width="340" height="300" fill="#D6EB9D" opacity="0.14"/>
+  <g font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+    <text x="70" y="92" font-size="30" font-weight="700" fill="#D6EB9D">MealFit  밀핏</text>
+    <text x="70" y="168" font-size="46" font-weight="700" fill="#FFFFFF">영수증 한 장으로 두 가지 날짜</text>
+    <text x="70" y="226" font-size="26" fill="#C8DACB">식재료 권장 보관 날짜 · 소진일과 재구매 시점 예측</text>
+  </g>
+  <g font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" text-anchor="middle">
+    <rect x="900" y="86" width="230" height="56" rx="10" fill="#FAF8F0"/>
+    <text x="1015" y="123" font-size="24" font-weight="700" fill="#123F34">보관 날짜  12/22</text>
+    <rect x="900" y="162" width="230" height="56" rx="10" fill="#D6EB9D"/>
+    <text x="1015" y="199" font-size="24" font-weight="700" fill="#123F34">재구매  12/16</text>
+  </g>
+</svg>
