@@ -14,7 +14,7 @@ from linkage import BASIS_MAX, compare_dates, find_standard_ingredient, storage_
 from mealfit_expiry import ItemInput, ReceiptInput, load_ruleset, predict_receipt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-APP = str(ROOT / "app.py")
+APP = str(ROOT / "app" / "repurchase_page.py")
 SAMPLE = ROOT / "fixtures" / "mealfit_synthetic_usage_history_v1.csv"
 DAY = date(2026, 12, 14)
 
