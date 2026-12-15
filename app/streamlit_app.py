@@ -236,8 +236,9 @@ def render_results(ruleset: Ruleset, inputs_sig: str) -> None:
                        f"{result['reference_version']} / {result['alias_version']}")
 
 
-def main() -> None:
-    st.set_page_config(page_title="MealFit 권장 보관 날짜", layout="wide")
+def main(configure: bool = True) -> None:
+    if configure:
+        st.set_page_config(page_title="MealFit 권장 보관 날짜", layout="wide")
     ruleset = get_ruleset()
     matcher = get_matcher(ruleset)
     overrides = override_options(ruleset)
@@ -289,4 +290,5 @@ def main() -> None:
     render_results(ruleset, inputs_sig)
 
 
-main()
+if __name__ == "__main__":
+    main()

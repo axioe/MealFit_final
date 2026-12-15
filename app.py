@@ -155,9 +155,29 @@ def render_repurchase() -> None:
                        file_name="actual_repurchase.csv", mime="text/csv")
 
 
-if __name__ == "__main__":
-    st.set_page_config(page_title="MealFit | 재구매 예측", layout="wide")
+def render_repurchase_page() -> None:
     try:
         render_repurchase()
     except (InputError, UnicodeError, OSError, ArithmeticError) as exc:
         st.error(f"예측할 수 없습니다. {exc}")
+
+
+def main() -> None:
+    """전체 시연: 소개 · 보관 모델 · 재구매·연동 · 실험 결과 · OCR. 각 화면은 기존 모델을 그대로 호출한다."""
+    st.set_page_config(page_title="MealFit 밀핏", layout="wide")
+    sys.path.insert(0, str(ROOT / "app"))
+    import showcase
+    import streamlit_app
+
+    pages = [
+        st.Page(showcase.render_home, title="소개·핵심 성과", default=True),
+        st.Page(lambda: streamlit_app.main(configure=False), title="권장 보관 날짜", url_path="storage"),
+        st.Page(render_repurchase_page, title="재구매·연동", url_path="repurchase"),
+        st.Page(showcase.render_models, title="모델 선택·실험", url_path="models"),
+        st.Page(showcase.render_ocr, title="영수증 OCR", url_path="ocr"),
+    ]
+    st.navigation(pages).run()
+
+
+if __name__ == "__main__":
+    main()
