@@ -5,6 +5,8 @@
 영수증 한 장으로 식재료의 <b>권장 보관 날짜</b>와 <b>소진·재구매 시점</b>을 함께 알려 주는<br>
 <b>규칙 기반 예측 모델</b> 두 개와, 사진을 읽는 <b>딥러닝 OCR 앞단</b>, 둘을 한 화면에 잇는 <b>Streamlit 시연</b>
 
+**🔗 시연 앱: [mealfitfinal1215.streamlit.app](https://mealfitfinal1215.streamlit.app/)**
+
 ![Python](https://img.shields.io/badge/Python-3.12-123F34?style=for-the-badge)
 ![Streamlit](https://img.shields.io/badge/Streamlit-시연_화면-4E7A45?style=for-the-badge)
 ![PaddleOCR](https://img.shields.io/badge/PaddleOCR-PP--OCRv5-555555?style=for-the-badge)
