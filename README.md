@@ -26,17 +26,21 @@
 <a name="results"></a>
 <h2 align="center">🏆 핵심 성과</h2>
 
+<p align="center">
+  <img src="assets/readme-results.png" alt="핵심 성과: 권장 보관 날짜 평가 최종 일치 92.2%, OCR 흐린 사진 90.2%, 재구매 가상 사례 10/10 통과, 머신러닝 대비 오차 -7.2%p이지만 정답 데이터가 모자라 규칙 유지" width="100%">
+</p>
+
+<details>
+<summary><b>측정 조건과 설명 보기</b></summary>
+
+<br>
+
 | 영역 | 결과 | 비교한 대안 |
 |---|---|---|
 | 권장 보관 날짜 | 평가용 합성 영수증 51건 **최종 일치 92.2%**, 날짜를 내면 안 되는 품목에 날짜를 낸 건수 **0** | 부분 포함·유사도 식별 90.2%, 기존 코드 경로 72.5%(금지 위반 3건) |
 | 영수증 OCR | 흐린 사진 최종 일치 **70.6% → 90.2%**(PP-OCRv3 → PP-OCRv5), 90° 회전 사진 **0% → 89.5%**(방향 분류기) | 4방향 모두 읽기는 정확도가 같지만 4배 느려 탈락 |
 | 재구매 예측 | 가상 사례 **10/10 통과**, 권장일 안전 여유 40%로 권장일 전 소진 **30~33% → 5~8%** | 최근 평균·지수 가중·Croston·중앙값·Gradient Boosting 등 29개 설정 |
 | 연동 | 두 모델을 **수정하지 않고** 결과 날짜만 비교, 소진이 보관 기한보다 늦으면 알림 | - |
-
-<details>
-<summary><b>측정 조건과 설명 보기</b></summary>
-
-<br>
 
 - **보관 모델**: 영수증 단위로 개발용 10장(53건)과 평가용 10장(51건)을 나눠, 설정은 개발용으로만 고르고 평가용은 마지막에 채점했다. 정답 날짜는 기준표를 보고 손으로 적었다. 인수 사례 7건은 모두 통과한다.
 - **OCR**: 합성 영수증 이미지(깨끗한 것·흐린 사진 처리한 것)로 평가했다. v5는 v3보다 약 2배 느리다(영수증당 2.4~2.6초 대 1.3초). 두 모델 모두 다른 재료로 잘못 연결하거나 금지 날짜를 낸 건수는 0이다.
@@ -50,17 +54,21 @@
 <a name="features"></a>
 <h2 align="center">🧩 핵심 기능</h2>
 
+<p align="center">
+  <img src="assets/readme-features.png" alt="핵심 기능 6가지: 권장 보관 날짜, 영수증 사진 OCR, 소진일·재구매일 예측, 두 모델 연동, 모델 비교·튜닝 실험, Streamlit 시연 앱" width="100%">
+</p>
+
+<details>
+<summary><b>기능별 상세 설명 보기</b></summary>
+
+<br>
+
 | 기능 | 한 줄 설명 | 코드 |
 |---|---|---|
 | 권장 보관 날짜 | 영수증 품목과 보관 조건으로 기준표 59종(날짜 50종·안내 9종)을 적용 | `src/mealfit_expiry/` |
 | 영수증 사진 OCR | 사진을 읽어 품목 줄과 구매일 후보를 입력란에 채움 (딥러닝은 읽기만) | `src/mealfit_expiry/ocr.py` |
 | 소진일·재구매일 예측 | 개인 사용 이력과 재고로 예상 소진일, 안전 여유를 둔 권장 재구매일 계산 | `repurchase/` |
 | 두 모델 연동 화면 | 한 화면에서 소진일과 권장 보관 날짜를 나란히 비교 | `linkage/`, `app.py` |
-
-<details>
-<summary><b>기능별 상세 설명 보기</b></summary>
-
-<br>
 
 #### 1. 권장 보관 날짜
 - 표시 기한이 있으면 그대로 쓰고, 없으면 표준 재료를 **완전 일치**로만 연결해 보관 장소·조건을 확인한 뒤 최소 기간을 날짜로 계산한다.
@@ -85,6 +93,17 @@
 
 <a name="selection"></a>
 <h2 align="center">🧪 사용 모델과 실험 결과</h2>
+
+두 예측 모델은 **규칙 기반**이고 딥러닝은 OCR에만 씁니다. 후보를 비교해 이긴 설정만 운영 코드에 반영했습니다.
+
+<p align="center">
+  <img src="assets/readme-models.png" alt="영역별 사용 모델: 재료 식별 완전 일치, OCR 인식 korean_PP-OCRv5_mobile_rec, 회전 보정 PP-LCNet_x1_0_doc_ori, 검출 PP-OCRv3_mobile_det, 사용 속도 추정 전체 기록 평균, 권장 재구매일 안전 여유 40%" width="100%">
+</p>
+
+<details>
+<summary><b>실험 결과 표 전체 보기</b> (식별기 · OCR · 재구매 비교·튜닝 · 재현 방법)</summary>
+
+<br>
 
 두 모델은 **규칙 기반**이고, 딥러닝은 영수증 사진을 읽는 OCR에만 씁니다. 머신러닝·통계 후보는 모두 *대안으로 실험해 비교*했으며, 비교에서 이긴 설정만 운영 코드에 반영했습니다. 공통 규칙은 같습니다. 설정은 **개발용 데이터로만** 고르고, 평가용은 마지막에 한 번만 채점하며, 일치율뿐 아니라 **틀리는 방식**도 함께 봅니다.
 
@@ -253,10 +272,21 @@ python eval/ocr_tuning.py                    # 검출 설정 튜닝
 
 보관 모델·식별기·재구매 실험 수치는 Python 3.13.18(numpy 2.5.3, pandas 3.0.5, scikit-learn 1.10.0)에서 다시 실행해 같은 값을 확인했다. OCR 수치는 PaddleOCR가 설치된 환경에서 재현하며, 위 값은 2026-12-14 실행 결과다. 모든 수치는 합성·가상 데이터 결과다.
 
+</details>
+
 <br>
 
 <a name="stack"></a>
 <h2 align="center">🛠 기술 스택</h2>
+
+<p align="center">
+  <img src="assets/readme-stack.png" alt="기술 스택: Python 3.12, Streamlit, PaddleOCR 3.3.2, 규칙 기반 예측 모델, scikit-learn 비교 실험, pytest" width="100%">
+</p>
+
+<details>
+<summary><b>기술 스택 표 보기</b></summary>
+
+<br>
 
 | 구분 | 사용 기술 |
 |---|---|
@@ -267,29 +297,25 @@ python eval/ocr_tuning.py                    # 검출 설정 튜닝
 | 비교 실험 | numpy, pandas, scikit-learn(`HistGradientBoostingRegressor`, kNN, 로지스틱 회귀 대조군), matplotlib |
 | 테스트 | pytest (화면=함수 패리티 테스트 포함) |
 
+</details>
+
 <br>
 
 <a name="team"></a>
 <h2 align="center">👥 팀 구성</h2>
 
-| 담당 | 역할 |
-|---|---|
-| 김영현 | 보관 모델 개발, OCR 연결·모델 비교, 평가 스크립트, 인수 사례 검증 |
-| 백가연 | 기획(PRD·TRD·SDD, 소비기한 조사), 재구매 모델 개발, 비교·튜닝 실험, 두 모델 연동 |
+<p align="center">
+  <img src="assets/readme-team.png" alt="팀 구성: 김영현(보관 모델·OCR), 백가연(기획·재구매 모델)" width="100%">
+</p>
 
 <br>
 
 <a name="pipeline"></a>
 <h2 align="center">🔁 작업 흐름</h2>
 
-```mermaid
-flowchart LR
-    A[조사·PRD·TRD·SDD] --> B[구현]
-    B --> C[개발용 데이터로 비교·튜닝]
-    C --> D[평가용 데이터로 한 번 채점]
-    D --> E[Drive 문서에 결과·선택 이유 기록]
-    E -->|한계·실패 사례| A
-```
+<p align="center">
+  <img src="assets/work-pipeline.png" alt="작업 흐름: 조사·기획, 구현, 비교·튜닝, 평가, 기록·환류" width="100%">
+</p>
 
 <p align="center">평가에서 찾은 한계는 문서에 남기고 <b>설계 단계로 되돌립니다.</b></p>
 
